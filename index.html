@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="responsive.css">
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <meta name="csrf-token" content="4Y9gqqG0ujgZP3jtciJFe2zWMa4GzWEMQ4xJvg1j">
+  <title>TradeVerse | Invest And Safe Your Money</title>
+
+  <!-- favicon -->
+  <link rel="icon" type="image/png" href="./public/frontend/images/brand/tradeverse-favicon.png">
+  <link rel="shortcut icon" type="image/png" href="./public/frontend/images/brand/tradeverse-favicon.png">
+  <link rel="apple-touch-icon" href="./public/frontend/images/brand/tradeverse-favicon.png">
+
+  <!-- CSS libs -->
+  <link rel="stylesheet" href="./public/backend/css/select2.min.css">
+  <link rel="stylesheet" href="./public/backend/library/popup/magnific-popup.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/css/all.min.css">
+  <link rel="stylesheet" href="./public/frontend/css/bootstrap.min.css">
+  <link rel="stylesheet" href="./public/frontend/css/swiper.min.css">
+  <link rel="stylesheet" href="./public/frontend/css/lightcase.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/line-awesome@1.3.0/dist/line-awesome/css/line-awesome.min.css">
+  <link rel="stylesheet" href="./public/frontend/css/animate.css">
+  <link rel="stylesheet" href="./public/frontend/css/style.css">
+  <link rel="stylesheet" href="./public/frontend/css/nice-select.css">
+
+  <style>
+
+
+    :root {
+      --base_color: #28a745;
+      --secondary_color: #262626;
+    }
+
+    /* System fonts for crisp UI text */
+    html, body, h1, h2, h3, h4, h5, h6,
+    .site-title-text, .btn, .navbar, .footer,
+    .headline-hero, .headline-sub {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+                   "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans",
+                   sans-serif !important;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Header brand */
+    .navbar .site-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 0;
+    }
+    .navbar .site-logo img.brand-logo {
+      height: 42px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+    }
+    .site-title-text {
+      font-weight: 700;
+      letter-spacing: .2px;
+    }
+
+    /* Preloader logo */
+    .preloader .loader-circle img.brand-logo-preload {
+      height: 72px;
+      width: auto;
+      display: block;
+    }
+
+    /* Hero cursor */
+    .headline-hero { line-height: 1.2; }
+    .hero-cursor::after {
+      content: '';
+      display: inline-block;
+      width: 2px;
+      height: 1em;
+      background: #fff;
+      margin-left: 4px;
+      animation: blink 1s step-end infinite;
+      vertical-align: -0.2em;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* Cookie banner – centered & fully on-screen */
+    .cookie-main-wrapper {
+      position: fixed;
+      left: 50%;
+      bottom: 16px;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 680px;
+      z-index: 2147483000;
+      transition: bottom .35s ease;
+      pointer-events: auto;
+    }
+    .cookie-main-wrapper .cookie-content {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: rgba(20,20,20,.96);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 10px;
+      padding: 16px 18px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+    .cookie-main-wrapper .cookie-btn-area {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      margin-top: 10px;
+    }
+    .cookie-btn,
+    .cookie-btn-cross {
+      background: #28a745;
+      color: #fff;
+      border: 0;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .cookie-btn-cross { background: #444; }
+    .cookie-content p { margin: 0; }
+    .cookie-content a {
+      color: #03a9f4;
+      text-decoration: underline;
+    }
+
+    @media (max-width: 575.98px) {
+      .cookie-main-wrapper .cookie-content {
+        flex-direction: column;
+      }
+      .cookie-main-wrapper .cookie-btn-area {
+        justify-content: flex-start;
+        flex-wrap: wrap;
+      }
+    }
+
+    /* NEW: Full-bleed TradingView section (below banner) */
+    .tv-section { padding: 20px 0 0; }
+    .tv-fullbleed {
+      width: 100vw;
+      margin-left: calc(50% - 50vw);   /* stretch to edges */
+      background: var(--secondary_color, #121617);
+    }
+    #tv-chart {
+      width: 100%;
+      height: 520px;                   /* adjust height if needed */
+      min-height: 380px;
+    }
+.menu-language select {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  background: #111;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.2);
+  font-weight: 600;
+}
+
+#langSelect{
+  width:180px;
+  background:transparent;
+  border:1px solid rgba(249,115,22,0.6);
+  border-radius:6px;
+  padding:4px 6px;
+  font-weight:600;
+  cursor:pointer;
+  color:#fff;
+}
+
+#langBox * {
+  translate: no !important;
+}
+
+/* ===== MOBILE MENU ===== */
+
+.menu-btn {
+  display: none;
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  background: #22c55e;
+  color: #000;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 20px;
+  z-index: 1001;
+}
+
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  background: #0b0f0d;
+  padding: 24px;
+  z-index: 1000;
+}
+
+.mobile-menu a {
+  display: block;
+  padding: 14px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  background: rgba(255,255,255,0.05);
+}
+
+.menu-language {
+  margin-bottom: 20px;
+}
+
+.hidden {
+  display: none;
+}
+
+/* 📱 MOBILE ONLY */
+@media (max-width: 768px) {
+  .menu-btn {
+    display: block;
+  }
+}
+/* desktop */
+#langBox {
+  margin-left: 10px;
+}
+
+/* mobile */
+@media (max-width: 768px) {
+  #langBox {
+    width: 100%;
+    margin-top: 10px;
+  }
+
+  #langBox select {
+    width: 100%;
+  }
+}
+
+  </style>
+</head>
+<body class="ltr">
+  <!-- ☰ Mobile Menu Button -->
+
+  <!-- Preloader -->
+  <div class="preloader">
+    <div class="loader-inner">
+      <div class="loader-circle">
+        <img src="./public/frontend/images/brand/tradeverse-logo.png" alt="TradeVerse preloader" class="brand-logo-preload">
+      </div>
+      <div class="loader-line-mask">
+        <div class="loader-line"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll-To-Top -->
+  <button type="button" id="btn-back-to-top">
+    <i class="las la-arrow-up scroll-top"></i>
+  </button>
+
+  <!-- Header -->
+  <header class="header-section">
+    <div class="header">
+      <div class="header-bottom-area">
+        <div class="container">
+          <div class="header-menu-content">
+            <nav class="navbar navbar-expand-lg p-0">
+              <a class="site-logo site-title" href="index.html">
+                <img src="./public/frontend/images/brand/tradeverse-logo.png" alt="TradeVerse logo" class="brand-logo">
+                <span class="site-title-text">TradeVerse</span>
+              </a>
+              <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="fas fa-bars"></span>
+              </button>
+              <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav main-menu ms-auto">
+                  <li><a href="index.html" class="active">Home</a></li>
+                  <li><a href="about.html">About</a></li>
+                  <li><a href="plan.html">Plan</a></li>
+                  <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <div class="header-action ms-lg-3 ms-0">
+                  <a href="login.html" class="btn--base">Login</a>
+                </div>
+                 <!-- 🌍 Language -->
+ 
+<br><div class="menu-language" style="margin-left: 10px;">
+  <label style="color:#aaa; font-size:13px; margin-bottom:6px; display:block;">
+    🌍 Language
+  </label>
+
+  <select id="langSelect">
+    <option value="">Select language</option>
+
+    <option value="en">English 🇺🇸</option>
+    <option value="es">Spanish 🇪🇸</option>
+    <option value="fr">French 🇫🇷</option>
+    <option value="de">German 🇩🇪</option>
+    <option value="pt">Portuguese 🇧🇷</option>
+    <option value="ru">Russian 🇷🇺</option>
+    <option value="it">Italian 🇮🇹</option>
+    <option value="nl">Dutch 🇳🇱</option>
+    <option value="pl">Polish 🇵🇱</option>
+    <option value="sv">Swedish 🇸🇪</option>
+    <option value="no">Norwegian 🇳🇴</option>
+    <option value="da">Danish 🇩🇰</option>
+    <option value="fi">Finnish 🇫🇮</option>
+    <option value="cs">Czech 🇨🇿</option>
+    <option value="sk">Slovak 🇸🇰</option>
+    <option value="hu">Hungarian 🇭🇺</option>
+    <option value="ro">Romanian 🇷🇴</option>
+    <option value="bg">Bulgarian 🇧🇬</option>
+    <option value="el">Greek 🇬🇷</option>
+    <option value="tr">Turkish 🇹🇷</option>
+    <option value="uk">Ukrainian 🇺🇦</option>
+    <option value="sr">Serbian 🇷🇸</option>
+    <option value="hr">Croatian 🇭🇷</option>
+    <option value="sl">Slovenian 🇸🇮</option>
+
+    <option value="ar">Arabic 🇸🇦</option>
+    <option value="he">Hebrew 🇮🇱</option>
+    <option value="fa">Persian 🇮🇷</option>
+    <option value="ur">Urdu 🇵🇰</option>
+    <option value="ps">Pashto 🇦🇫</option>
+
+    <option value="hi">Hindi 🇮🇳</option>
+    <option value="bn">Bengali 🇧🇩</option>
+    <option value="ta">Tamil 🇮🇳</option>
+    <option value="te">Telugu 🇮🇳</option>
+    <option value="mr">Marathi 🇮🇳</option>
+    <option value="gu">Gujarati 🇮🇳</option>
+    <option value="pa">Punjabi 🇮🇳</option>
+
+    <option value="zh-CN">Chinese (Simplified) 🇨🇳</option>
+    <option value="zh-TW">Chinese (Traditional) 🇹🇼</option>
+    <option value="ja">Japanese 🇯🇵</option>
+    <option value="ko">Korean 🇰🇷</option>
+    <option value="vi">Vietnamese 🇻🇳</option>
+    <option value="th">Thai 🇹🇭</option>
+    <option value="id">Indonesian 🇮🇩</option>
+    <option value="ms">Malay 🇲🇾</option>
+    <option value="tl">Filipino 🇵🇭</option>
+
+    <option value="sw">Swahili 🇰🇪</option>
+    <option value="yo">Yoruba 🇳🇬</option>
+    <option value="ig">Igbo 🇳🇬</option>
+    <option value="ha">Hausa 🇳🇬</option>
+    <option value="am">Amharic 🇪🇹</option>
+    <option value="zu">Zulu 🇿🇦</option>
+    <option value="xh">Xhosa 🇿🇦</option>
+    <option value="af">Afrikaans 🇿🇦</option>
+
+    <option value="is">Icelandic 🇮🇸</option>
+    <option value="ga">Irish 🇮🇪</option>
+    <option value="cy">Welsh 🏴</option>
+    <option value="mt">Maltese 🇲🇹</option>
+    <option value="lb">Luxembourgish 🇱🇺</option>
+  </select>
+</div>
+              </div>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Banner -->
+  <section class="banner bg_img bg-overlay-base-2" data-background="https://x9tradingfx.com/public/frontend/images/element/bg1.png">
+    <div class="container mx-auto">
+      <div class="row">
+        <div class="col-lg-6 col-md-12 col-12 my-auto">
+          <div class="top pb-3">
+            <h3 class="title headline-hero">
+              <span class="hero-static">Accumulate Wealth Through Profits...</span>
+              <span id="hero-rotator" aria-live="polite"></span><span class="hero-cursor" aria-hidden="true"></span>
+            </h3>
+            <p class="headline-sub">Start with confidence. Grow with crypto. Secure your tomorrow.</p>
+            <p class="pe-5">
+              Our expertly designed platform ensures a seamless and secure investment process,
+              allowing you to capitalize on the dynamic nature of the cryptocurrency market.
+              Join us today and embark on a journey towards high returns and financial growth.
+            </p>
+          </div>
+          <div class="d-flex pt-5">
+            <div class="banner-btn-area pe-5">
+              <a href="plan.html" class="btn--base mt-2">Join the Revolution</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: hero image -->
+        <div class="col-lg-6 col-md-12 col-12 banner-thumb">
+          <div class="page-item-ele">
+            <img src="https://x9tradingfx.com/public/frontend/images/site-section/3db8be4d-2fa1-4f33-9218-1f77300f0d0b.webp" alt="image">
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- TradingView section (full width, below hero) -->
+  <section id="market" class="tv-section">
+    <div class="tv-fullbleed">
+      <div id="tv-chart"></div>
+    </div>
+  </section>
+
+  <!-- Brand -->
+  <section class="brand ptb-50">
+    <div class="container mx-auto">
+      <div class="brand-slider overflow-hidden">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide">
+            <div class="brand-item">
+              <img src="https://x9tradingfx.com/public/frontend/images/site-section/3624df54-1142-4dce-b037-65df06b9a0cf.webp" alt="brand">
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="brand-item">
+              <img src="https://x9tradingfx.com/public/frontend/images/site-section/93040b80-dbd8-48e2-a3ac-68625efc9683.webp" alt="brand">
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="brand-item">
+              <img src="https://x9tradingfx.com/public/frontend/images/site-section/ba99fa6b-f4c8-4fdb-b8df-e45cf1d8b10f.webp" alt="brand">
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="brand-item">
+              <img src="https://x9tradingfx.com/public/frontend/images/site-section/c77ef970-cd10-4084-89c1-00bdfc434a06.webp" alt="brand">
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="brand-item">
+              <img src="https://x9tradingfx.com/public/frontend/images/site-section/47ac9039-8eab-4a45-9ca2-ca56f0b53d2a.webp" alt="brand">
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="brand-item">
+              <img src="https://x9tradingfx.com/public/frontend/images/site-section/efa8d989-29e2-4fd0-b765-4731af5285df.webp" alt="brand">
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="brand-item">
+              <img src="https://x9tradingfx.com/public/frontend/images/site-section/0f5359c3-f6ae-4347-b565-ce5046af82af.webp" alt="brand">
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="brand-item">
+              <img src="https://x9tradingfx.com/public/frontend/images/site-section/cfb73587-d4b5-4211-ae23-3f1e54be4efa.webp" alt="brand">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="about ptb-60">
+    <div class="container mx-auto">
+      <div class="row">
+        <div class="col-lg-6 col-md-12 col-12 my-auto">
+          <div class="text-content">
+            <span class="sub-title">About Us</span>
+            <h3>Our platform offers a range of exceptional features to elevate your cryptocurrency investment journey.</h3>
+          </div>
+
+          <div class="about-item-area">
+            <div class="about-item">
+              <div class="about-icon"><i class="fas fa-wallet" style="font-size: 40px"></i></div>
+              <div class="about-content">
+                <h3 class="title">Secure Crypto Wallet</h3>
+                <p>Safeguard your digital assets in our state-of-the-art cryptocurrency wallet.</p>
+              </div>
+            </div>
+            <div class="about-item">
+              <div class="about-icon"><i class="fas fa-check-circle" style="font-size: 40px"></i></div>
+              <div class="about-content">
+                <h3 class="title">Diverse Cryptocurrency Selection</h3>
+                <p>Access over 20 cryptocurrencies for a comprehensive investment portfolio.</p>
+              </div>
+            </div>
+            <div class="about-item">
+              <div class="about-icon"><i class="fas fa-hand-holding-usd" style="font-size: 40px"></i></div>
+              <div class="about-content">
+                <h3 class="title">Tailored Investment Plans</h3>
+                <p>Choose from a variety of investment plans to suit your financial goals.</p>
+              </div>
+            </div>
+            <div class="about-item">
+              <div class="about-icon"><i class="fas fa-funnel-dollar" style="font-size: 40px"></i></div>
+              <div class="about-content">
+                <h3 class="title">Seamless Fund Management</h3>
+                <p>Effortlessly add and transfer funds within your account.</p>
+              </div>
+            </div>
+            <div class="about-item">
+              <div class="about-icon"><i class="far fa-money-bill-alt" style="font-size: 40px"></i></div>
+              <div class="about-content">
+                <h3 class="title">Efficient Money Withdrawa</h3>
+                <p>Quick and hassle-free money withdrawal process.</p>
+              </div>
+            </div>
+            <div class="about-item">
+              <div class="about-icon"><i class="fas fa-shield-alt" style="font-size: 40px"></i></div>
+              <div class="about-content">
+                <h3 class="title">Robust Security Measures</h3>
+                <p>Protect your account with KYC verification and Google Authenticator.</p>
+              </div>
+            </div>
+            <div class="about-item">
+              <div class="about-icon"><i class="fas fa-headset" style="font-size: 40px"></i></div>
+              <div class="about-content">
+                <h3 class="title">Responsive Support</h3>
+                <p>Reach out to our dedicated team through live chat and support tickets for real-time assistance.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6 col-md-12 col-12 mt-4 mt-lg-0 mt-md-0">
+          <div class="page-item-ele">
+            <img src="https://x9tradingfx.com/public/frontend/images/site-section/fbc72f33-3942-4b98-adbd-26d506fd817e.webp" alt="image">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="services ptb-60">
+    <div class="container mx-auto">
+      <div class="text-content text-center">
+        <span class="sub-title">TradeVerse Provide Best Services &amp; Secure Investment Platform</span>
+        <h3>Service</h3>
+      </div>
+      <div class="row g-5 pt-40">
+        <div class="col-lg-4 col-md-6 col-12">
+          <div class="card">
+            <div class="thumb"><i class="fas fa-user-shield" style="font-size: 30px; margin-bottom: 15px;"></i></div>
+            <div>
+              <h3>Secure Crypto Wallet</h3>
+              <p>cryptocurrencies are shielded by state-of-the-art security protocols, ensuring your digital wealth remains impenetrable. Experience the convenience of managing and accessing your assets securely, anytime, anywhere.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6 col-12">
+          <div class="card">
+            <div class="thumb"><i class="fas fa-funnel-dollar" style="font-size: 30px; margin-bottom: 15px;"></i></div>
+            <div>
+              <h3>Investment Potential</h3>
+              <p>Choose from a rich selection of over 20 cryptocurrencies to curate a balanced and lucrative investment strategy. Seize the opportunity to capitalize on the diverse dynamics of the digital currency landscape.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6 col-12">
+          <div class="card">
+            <div class="thumb"><i class="fas fa-chart-line" style="font-size: 30px; margin-bottom: 15px;"></i></div>
+            <div>
+              <h3>Financial Growth</h3>
+              <p>TradeVerse offers plans that align with your aspirations. Achieve optimal growth and maximize your returns through intelligently designed investment options.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6 col-12">
+          <div class="card">
+            <div class="thumb"><i class="fas fa-coins" style="font-size: 30px; margin-bottom: 15px;"></i></div>
+            <div>
+              <h3>Fund Management</h3>
+              <p>Add money, transfer funds, and monitor your investments with ease. Navigate through your financial journey smoothly as you react promptly to market opportunities.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6 col-12">
+          <div class="card">
+            <div class="thumb"><i class="fas fa-hand-holding-usd" style="font-size: 30px; margin-bottom: 15px;"></i></div>
+            <div>
+              <h3>Access to Profits</h3>
+              <p>Convert your investments into real-world gains, making the most of your financial endeavors. Enjoy the flexibility and speed you deserve</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6 col-12">
+          <div class="card">
+            <div class="thumb"><i class="fas fa-user-shield" style="font-size: 30px; margin-bottom: 15px;"></i></div>
+            <div>
+              <h3>Security Measures</h3>
+              <p>Our KYC verification and Google Authenticator features fortify your account against unauthorized access. Trust in our platform to protect your digital holdings and secure your financial future</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature -->
+  <section class="feature ptb-60">
+    <div class="container mx-auto">
+      <div class="row">
+        <div class="col-lg-6 col-md-12 col-12 my-auto">
+          <div class="text-content">
+            <span class="sub-title">Feature to Investment Plans</span>
+            <h3>Financial Growth Through Smart Investments</h3>
+          </div>
+          <div>
+            <p>Discover a range of meticulously crafted investment plans designed to cater to your unique financial aspirations. At TradeVerse, we understand that every investor is different, and that’s why we offer a variety of plans tailored to your needs. Whether you’re a newcomer looking to start small, an experienced investor seeking substantial growth, or someone planning for retirement, our plans provide you with the tools, strategies, and support to achieve your goals. Explore our diverse investment options and embark on a journey towards financial success with TradeVerse.</p>
+          </div>
+          <div class="mt-30">
+            <a href="plan.html" class="btn--base">Invest Now</a>
+          </div>
+        </div>
+        <div class="col-lg-6 col-md-12 col-12 mt-4 mt-lg-0 mt-md-0">
+          <div>
+            <img src="https://x9tradingfx.com/public/frontend/images/site-section/35bd972e-1c3c-4373-ba15-5b09da7cfb1c.webp" alt="image">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Work -->
+  <section class="how-it-work ptb-60">
+    <div class="container mx-auto">
+      <div class="row">
+        <div class="col-lg-6 col-md-12 col-12">
+          <div class="left-side shadow-lg">
+            <h4><span style="color:hsl(0,0%,90%);"><strong>Creating Your&nbsp; Account:&nbsp;</strong></span></h4>
+            <p>Begin by signing up for a TradeVerse account. Provide your essential details and create a secure login.<br>&nbsp;</p>
+              <h4><span style="color:hsl(0,0%,90%);"><strong>Choose Your Plan:</strong></span></h4>
+            <p><strong>&nbsp;</strong>Browse our range of investment plans and select the one that aligns with your financial goals<br>&nbsp;</p>
+            <h4><span style="color:hsl(0,0%,90%);"><strong>Fund Your Account:&nbsp;</strong></span></h4>
+            <p>Add funds to your TradeVerse account using a convenient payment method. Your chosen plan’s investment amount will determine your funding requirement.<br>&nbsp;</p>
+                      <h4><span style="color:hsl(0,0%,90%);"><strong>Monitor and Manage:&nbsp;</strong></span></h4>
+            <p>Once your account is funded, you’re ready to dive into the world of cryptocurrency investment.<br>&nbsp;</p>
+            <h4><span style="color:hsl(0,0%,90%);"><strong>Advance Bot Trading:&nbsp;</strong></span></h4>
+            <p>Watch your bot trade advancely,as your chosen investment plan matures,your investments grow and profits accumulate.</p>
+          </div>
+        </div>
+        <div class="col-lg-6 col-md-12 col-12 my-auto mt-4 mt-lg-0 mt-md-4">
+          <div class="text-content">
+            <span class="sub-title">How It Works</span>
+            <h3>Transform Your Holdings into Profits</h3>
+          </div>
+          <div>
+            <p>Understanding the TradeVerse process is simple and straightforward. Explore the five easy steps below to embark on your journey towards cryptocurrency investment success. Begin your journey into the world of cryptocurrency investment with our Starter Investment plan. Designed for those taking their first steps in the digital asset landscape, this plan offers an accessible entry point to explore the potential of cryptocurrencies. Enjoy the ease of diversifying your holdings among a selection of popular coins while benefiting from our secure platform and responsive support.</p>
+          </div>
+          <div class="mt-30 how-it-work-btn-area">
+            <a href="login.html" class="btn--base me-3">Get Started</a>
+          </div>
+          <div class="right-thumb">
+            <img src="https://x9tradingfx.com/public/frontend/images/site-section/0c18748a-8c81-422f-b176-7e1189aca1c5.webp" alt="image">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Client -->
+  <section class="client ptb-60">
+    <div class="container mx-auto">
+      <div class="text-content text-center">
+        <span class="sub-title">Testimonial</span>
+        <h3>What People Say About Us</h3>
+      </div>
+      <div class="row pt-40">
+        <div class="col-12">
+          <div class="client-slider mt-2 overflow-hidden">
+            <div class="swiper-wrapper">
+              <div class="swiper-slide">
+                <div class="d-flex flex-wrap card">
+                  <div class="small-ratings">
+                    <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
+                  </div>
+                  <div class="client-content">
+                    <p>TradeVerse has transformed the way we approach cryptocurrency investment. Their platform offers a user-friendly experience with a variety of investment plans to choose from. The secure wallet and responsive support have been instrumental in our successful ventures.</p>
+                  </div>
+                  <div class="client-thumb d-flex mt-5">
+                    <div class="client-thumb-wrapper me-3">
+                      <img src="https://x9tradingfx.com/public/frontend/images/site-section/c-b-1.webp" alt="client">
+                    </div>
+                    <div>
+                      <h3>Sarah Johnson</h3>
+                      <p class="sub">CEO, TechX Solutions</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="swiper-slide">
+                <div class="d-flex flex-wrap card">
+                  <div class="small-ratings">
+                    <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
+                  </div>
+                  <div class="client-content">
+                    <p>I’ve been thoroughly impressed with TradeVerse’s personalized investment plans. The ability to tailor my strategy to my financial goals has been a game-changer. The intuitive platform and diverse cryptocurrency options make it an ideal choice for any serious investor</p>
+                  </div>
+                  <div class="client-thumb d-flex mt-5">
+                    <div class="client-thumb-wrapper me-3">
+                      <img src="https://x9tradingfx.com/public/frontend/images/site-section/c-b-2.webp" alt="client">
+                    </div>
+                    <div>
+                      <h3>John Williams</h3>
+                      <p class="sub">Financial Analyst</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="swiper-slide">
+                <div class="d-flex flex-wrap card">
+                  <div class="small-ratings">
+                    <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
+                  </div>
+                  <div class="client-content">
+                    <p>TradeVerse has provided me with a solid foundation for entering the cryptocurrency market. The clear and concise steps allowed me to confidently invest and manage my portfolio. I’ve seen remarkable growth and couldn’t be happier with the results.</p>
+                  </div>
+                  <div class="client-thumb d-flex mt-5">
+                    <div class="client-thumb-wrapper me-3">
+                      <img src="https://x9tradingfx.com/public/frontend/images/site-section/c-b-3.webp" alt="client">
+                    </div>
+                    <div>
+                      <h3>Emily Martinez</h3>
+                      <p class="sub">Entrepreneur</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="swiper-slide">
+                <div class="d-flex flex-wrap card">
+                  <div class="small-ratings">
+                    <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
+                  </div>
+                  <div class="client-content">
+                    <p>Retirement planning became much simpler with TradeVerse. Their Retirement Blueprint plan aligned perfectly with my long-term goals. The platform’s user-friendly interface and secure environment gave me peace of mind as I navigate this exciting financial landscape.</p>
+                  </div>
+                  <div class="client-thumb d-flex mt-5">
+                    <div class="client-thumb-wrapper me-3">
+                      <img src="https://x9tradingfx.com/public/frontend/images/site-section/c-b-4.webp" alt="client">
+                    </div>
+                    <div>
+                      <h3>David Turner</h3>
+                      <p class="sub">Retiree</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="swiper-slide">
+                <div class="d-flex flex-wrap card">
+                  <div class="small-ratings">
+                    <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
+                  </div>
+                  <div class="client-content">
+                    <p>TradeVerse has empowered me to diversify my investment portfolio effortlessly. The Customized Ventures plan allowed me to explore specific cryptocurrencies that align with my interests. The rapid withdrawal process has given me the flexibility I need as a busy entrepreneur.</p>
+                  </div>
+                  <div class="client-thumb d-flex mt-5">
+                    <div class="client-thumb-wrapper me-3">
+                      <img src="https://x9tradingfx.com/public/frontend/images/site-section/c-b-5.webp" alt="client">
+                    </div>
+                    <div>
+                      <h3>Maria Rodriguez</h3>
+                      <p class="sub">Small Business Owner</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="swiper-pagination"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="pricing ptb-60">
+    <div class="container mx-auto">
+      <div class="text-content text-center">
+        <span class="sub-title">pricing plan</span>
+        <h3>Best Plan for you</h3>
+      </div>
+      <div class="row g-5 ptb-40 justify-content-center">
+        <div class="col-xxl-4 col-xl-4 col-lg-6 col-md-12">
+          <div class="pricing-card text-center">
+            <div class="top-text" style="white-space: nowrap;"><h3 style="font-size: 2em;">Short-term Investment</h3></div>
+            <div class="amount">
+              <p><span>from /</span><del>$2499.00</del><span>$1000.00</span></p>
+            </div>
+            <div class="details">
+              <p><i class="la la-check"></i> Duration <span> 3-6 Months</span></p>
+              <p><i class="la la-check"></i> Profit Return Type <span>One time</span></p>
+              <p><i class="la la-check"></i> Top Up <span> Weekly/Monthly</span></p>
+              <p><i class="la la-check"></i>Maximum Investment $20000.00</p>
+              <p><i class="la la-check"></i> Percentage Profit 107.86 %</p>
+              <p><i class="la la-check"></i> Just Click to Try This</p>
+            </div>
+            <div class="mt-4">
+              <a href="login.html" class="btn--base choose-plan-btn">Choose Plan</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-xxl-4 col-xl-4 col-lg-6 col-md-12">
+          <div class="pricing-card text-center">
+            <div class="top-text"><h3 style="font-size: 2em;">Short-term Investment</h3></div>
+            <div class="amount">
+              <p><span>from /</span><del>$7999.00</del><span>$5000.00</span></p>
+            </div>
+            <div class="details">
+              <p><i class="la la-check"></i> Duration <span> 3-6 Months</span></p>
+              <p><i class="la la-check"></i> Profit Return Type <span>One Time</span></p>
+              <p><i class="la la-check"></i> Top Up <span> Weekly/Monthly </span></p>
+              <p><i class="la la-check"></i>Maximum Investment $30000.00</p>
+              <p><i class="la la-check"></i> Percentage Profit 755.00 %</p>
+              <p><i class="la la-check"></i> Just Click to Try This</p>
+            </div>
+            <div class="mt-4">
+              <a href="login.html" class="btn--base choose-plan-btn">Choose Plan</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-xxl-4 col-xl-4 col-lg-6 col-md-12">
+          <div class="pricing-card text-center">
+            <div class="top-text" style="white-space: nowrap;"><h3 style="font-size: 2em;">long-term Investment</h3></div>
+            <div class="amount">
+              <p><span>from /</span><del>$30999.00</del><span>$20000.00</span></p>
+            </div>
+            <div class="details">
+              <p><i class="la la-check"></i> Duration <span> 1 Year</span></p>
+              <p><i class="la la-check"></i> Profit Return Type <span>One Time</span></p>
+               <p><i class="la la-check"></i> Top Up <span> Weekly/Monthly</span></p>
+              <p><i class="la la-check"></i>Maximum Investment $50000.00</p>
+              <p><i class="la la-check"></i> Percentage Profit 3020.00 %</p>
+              <p><i class="la la-check"></i> Just Click to Try This</p>
+            </div> 
+            <div class="mt-4">
+              <a href="login.html" class="btn--base choose-plan-btn">Choose Plan</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-xxl-4 col-xl-4 col-lg-6 col-md-12">
+          <div class="pricing-card text-center">
+            <div class="top-text" style="white-space: nowrap;"><h3 style="font-size: 2em;">long-term Investment</h3></div>
+            <div class="amount">
+              <p><span>from /</span><del>$201999.00</del><span>$200000.00</span></p>
+            </div>
+            <div class="details">
+              <p><i class="la la-check"></i> Duration <span> 1 Year </span></p>
+              <p><i class="la la-check"></i> Profit Return Type <span>One Time</span></p>
+               <p><i class="la la-check"></i> Top Up <span> Weekly/Monthly </span></p>
+              <p><i class="la la-check"></i>Maximum Investment $500000.00</p>
+              <p><i class="la la-check"></i> Percentage Profit 39260.00 %</p>
+              <p><i class="la la-check"></i> Just Click to Try This</p>
+            </div>
+            <div class="mt-4">
+              <a href="login.html" class="btn--base choose-plan-btn">Choose Plan</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Announcement -->
+  <section class="blog pt-80">
+    <div class="container mx-auto">
+      <div class="text-content text-center">
+        <span class="sub-title">ANNOUNCEMENT</span>
+        <h3>Our Latest Announcement</h3>
+      </div>
+      <div class="row g-5 ptb-40"></div>
+    </div>
+  </section>
+
+  <!-- Subscribe -->
+  <section class="subscribe-section pt-80">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-xl-10 col-lg-12">
+          <div class="subscribe-area">
+            <div class="subscribe-content">
+              <h2 class="title">Stay connected with us for regular updates</h2>
+            </div>
+<div class="subscribe-form bounce-safe" style="display:flex; gap:10px; flex-direction:column;">
+  <div style="display:flex; gap:10px;">
+    <input
+      type="email"
+      id="subscribeEmail"
+      class="form--control"
+      placeholder="Enter Your Email..."
+    >
+    <button type="button" onclick="openGmail()">
+      <i class="las la-arrow-right"></i>
+    </button>
+  </div>
+
+  <small id="emailError" style="
+    display:none;
+    color:#ff4d4f;
+    font-size:13px;
+  ">
+    Please enter a valid email address
+  </small>
+</div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer-section">
+    <div class="container mx-auto">
+      <div class="footer-content pt-100 pb-30">
+        <div class="row">
+          <div class="col-xxl-4 col-xl-4 col-lg-4 mb-50">
+            <div class="footer-widget">
+              <div class="footer-text">
+                <img src="./public/frontend/images/brand/tradeverse-logo.png" alt="TradeVerse logo" class="brand-logo">
+                <p>Join TradeVerse today to embark on a secure, user-friendly, and comprehensive cryptocurrency investment journey. Experience the future of digital asset management with it.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-xxl-2 col-xl-2 col-lg-2 col-md-6 mb-30">
+            <div class="footer-widget">
+              <div class="footer-widget-heading"><h3>Useful Links</h3></div>
+              <ul>
+                <li><a href="privacy.html">Privacy Policy</a></li>
+                <li><a href="privacy.html">Refund Policy</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-xxl-2 col-xl-2 col-lg-2 col-md-6 col-sm-6 mb-30">
+          </div>
+          <div class="col-xxl-4 col-xl-4 col-lg-4 col-md-12 mb-50">
+            <div class="footer-widget">
+              <div class="footer-widget-heading contact">
+                <h3>Contact Us</h3>
+                <p>support@tradeverse.com</p>
+                <p>Contact Us: +1(202) 773 5221</p>
+              </div>
+           
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="copyright-area">
+      <div class="container">
+        <div class="row">
+          <div class="col-12 text-center text-lg-left">
+            <div class="copyright-text">
+              <p>Copyright &copy; 2023, All Right Reserved <b>TradeVerse</b></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Download App Modal -->
+  <div class="modal fade bd-example-modal-app" tabindex="-1" role="dialog" aria-labelledby="mySmallModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-md">
+      <div class="modal-content">
+        <div class="payment-form-modal-wrapper">
+          
+          <div class="footer-download d-flex justify-content-center">
+            <div class="footer-download-btn">
+              <a href="https://play.google.com/" target="_blank">
+                <img src="https://x9tradingfx.com/public/frontend/images/app/play_store.png" alt="app">
+              </a>
+            </div>
+            <div class="footer-download-btn ms-4">
+              <a href="https://www.apple.com/app-store/" target="_blank">
+                <img src="https://x9tradingfx.com/public/frontend/images/app/app_store.png" alt="app">
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cookie -->
+  <div class="cookie-main-wrapper">
+    <div class="cookie-content">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="#fff" d="M21.598 11.064a1.006 1.006 0 0 0-.854-.172A2.938 2.938 0 0 1 20 11c-1.654 0-3-1.346-3.003-2.937c.005-.034.016-.136.017-.17a.998.998 0 0 0-1.254-1.006A2.963 2.963 0 0 1 15 7c-1.654 0-3-1.346-3-3c0-.217.031-.444.099-.716a1 1 0 0 0-1.067-1.236A9.956 9.956 0 0 0 2 12c0 5.514 4.486 10 10 10s10-4.486 10-10c0-.049-.003-.097-.007-.16a1.004 1.004 0 0 0-.395-.776zM12 20c-4.411 0-8-3.589-8-8a7.962 7.962 0 0 1 6.006-7.75A5.006 5.006 0 0 0 15 9l.101-.001a5.007 5.007 0 0 0 4.837 4C19.444 16.941 16.073 20 12 20z"/>
+      </svg>
+      <p class="text-white">
+        We use cookies to power secure logins, personalize content, and analyze traffic so we can improve your trading experience.
+        You can accept all cookies or decline non-essential cookies. For details on how we use data and how to change your choices at any time,
+        please see our <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.
+      </p>
+    </div>
+    <div class="cookie-btn-area">
+      <button class="cookie-btn" aria-label="Accept all cookies">Accept all</button>
+      <button class="cookie-btn-cross" aria-label="Decline non-essential cookies">Decline</button>
+    </div>
+  </div>
+
+  <!-- JS libs -->
+  <script src="./public/frontend/js/jquery-3.6.0.min.js"></script>
+  <script src="./public/frontend/js/bootstrap.bundle.min.js"></script>
+  <script src="./public/frontend/js/swiper.min.js"></script>
+  <script src="./public/frontend/js/lightcase.js"></script>
+  <script src="./public/frontend/js/smoothscroll.min.js"></script>
+  <script src="./public/frontend/js/jquery.nice-select.js"></script>
+  <script src="./public/backend/js/select2.min.js"></script>
+  <script src="./public/backend/library/popup/jquery.magnific-popup.js"></script>
+  <script src="./public/backend/js/bootstrap-notify.min.js"></script>
+
+  <!-- TradingView library -->
+  <script src="https://s3.tradingview.com/tv.js"></script>
+
+  <!-- Your site JS (UPDATED) -->
+  <script src="./public/frontend/js/main.js"></script>
+
+  <!-- Sliders + language switch -->
+  <script>
+    var swiper = new Swiper(".client-slider", {
+      slidesPerView: 3,
+      spaceBetween: 30,
+      pagination: { el: ".swiper-pagination", clickable: true },
+      autoplay: { speed: 1000, delay: 3000 },
+      speed: 1000,
+      breakpoints: { '767': { slidesPerView: 1, spaceBetween: 20 }, '1226': { slidesPerView: 2, spaceBetween: 20 } },
+    });
+    var swiper2 = new Swiper(".brand-slider", {
+      slidesPerView: 5,
+      spaceBetween: 30,
+      loop: true,
+      autoplay: { speed: 1000, delay: 3000 },
+      speed: 1000,
+      breakpoints: { 1199:{slidesPerView:5}, 991:{slidesPerView:4}, 767:{slidesPerView:3}, 575:{slidesPerView:2} }
+    });
+ 
+  
+$(document).ready(function () {
+  $('#langSelect').select2({
+    placeholder: "Search language",
+    minimumResultsForSearch: 0,
+    dropdownAutoWidth: true,
+    width: 'resolve'
+  });
+
+  $('#langSelect').on('change', function () {
+  const lang = $(this).val();
+  if (!lang) return;
+
+  setTranslateCookie(lang);
+  applyLanguage(lang);
+});
+
+
+  $('#langSelect').on('change', function () {
+    const lang = $(this).val();
+    if (!lang) return;
+ setTranslateCookie(lang);
+applyLanguage(lang);
+
+  });
+
+  function applyLanguage(lang) {
+    const gt = document.querySelector('.goog-te-combo');
+    if (gt) {
+      gt.value = lang;
+      gt.dispatchEvent(new Event('change'));
+    }
+  }
+});
+
+
+function openGmail() {
+  const input = document.getElementById("subscribeEmail");
+  const error = document.getElementById("emailError");
+  const email = input.value.trim();
+
+  // reset state
+  error.style.display = "none";
+  input.style.borderColor = "";
+
+  // basic email validation
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  if (!email || !emailRegex.test(email)) {
+    error.style.display = "block";
+    input.style.borderColor = "#ff4d4f";
+    return;
+  }
+
+  const subject = encodeURIComponent("TradeVerse Contact Request");
+  const body = encodeURIComponent(
+    "Hello TradeVerse Support,\n\nMy email is: " + email +
+    "\n\nI would like to stay connected.\n"
+  );
+
+  window.open(
+    "https://mail.google.com/mail/?view=cm&fs=1" +
+    "&to=support@tradeverse.com" +
+    "&su=" + subject +
+    "&body=" + body,
+    "_blank"
+  );
+}
+
+
+
+  </script><!--Start of Tawk.to Script-->
+<script type="text/javascript">
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+(function(){
+var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+s1.async=true;
+s1.src='https://embed.tawk.to/6985dbd6d634cb1c37ee296c/1jgpe5flt';
+s1.charset='UTF-8';
+s1.setAttribute('crossorigin','*');
+s0.parentNode.insertBefore(s1,s0);
+})();
+</script>
+<!--End of Tawk.to Script-->
+<!-- Hidden Google Translate Engine -->
+<div id="google_translate_element" style="display:none;"></div>
+
+<script>
+function googleTranslateElementInit() {
+  new google.translate.TranslateElement(
+    { pageLanguage: 'en', autoDisplay: false },
+    'google_translate_element'
+  );
+}
+function setTranslateCookie(lang) {
+  document.cookie = "googtrans=/en/" + lang + "; path=/";
+  document.cookie = "googtrans=/en/" + lang + "; path=/; domain=" + location.hostname;
+}
+$(window).on('load', function () {
+  $('#langSelect').select2({
+    placeholder: "Language",
+    width: 'style'
+  });
+});
+
+</script>
+
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+<script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.8.0/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.8.0/firebase-analytics.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  const firebaseConfig = {
+    apiKey: "AIzaSyCXXxFkYZUaKp9q8j_nrsOveEbPT-OJOpw",
+    authDomain: "tradeverse-c0b35.firebaseapp.com",
+    projectId: "tradeverse-c0b35",
+    storageBucket: "tradeverse-c0b35.firebasestorage.app",
+    messagingSenderId: "658505486048",
+    appId: "1:658505486048:web:5063ec9066b92de6b3ca85",
+    measurementId: "G-6DPL4959LJ"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+</script>
+</body>
+</html>

@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="responsive.css">
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>About — TradeVerse</title>
+<style>
+  .page{
+  min-height:100vh;
+  width:100%;
+  display:flex;
+  justify-content:center;
+}
+
+  :root{
+    --bg:#0b0b0c;
+    --card:#0f1315;
+    --muted:#9aa4ad;
+    --white:#ffffff;
+    --accent-green:#16a34a;
+    --accent-orange:#f97316;
+    --glass: rgba(255,255,255,0.03);
+    --maxW:1200px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial;}
+  body{
+    background: linear-gradient(180deg,#071015 0%, #0b0b0c 60%);
+    color:var(--white);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    line-height:1.45;
+  }
+
+  /* Page container */
+  .wrap{min-height:100vh;padding:28px 18px;display:flex;justify-content:center;align-items:flex-start}
+  .container{
+    width:100%;max-width:var(--maxW);
+    border-radius:14px; overflow:hidden;
+    background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));
+    border:1px solid rgba(255,255,255,0.03);
+    box-shadow: 0 30px 80px rgba(2,6,10,0.7);
+  }
+
+  /* Header */
+  header.site-header{
+    display:flex;align-items:center;gap:18px;padding:22px 26px;
+    background: linear-gradient(90deg, rgba(22,163,74,0.95), rgba(34,197,94,0.9));
+    color:var(--white);
+  }
+  .brand{display:flex;gap:16px;align-items:center}
+  .logo-wrap{
+    width:68px;height:68px;border-radius:14px;flex:0 0 68px;
+    background:linear-gradient(180deg,#0b4f2f,#0f7f4f);display:flex;align-items:center;justify-content:center;
+    box-shadow: 0 10px 28px rgba(3,20,10,0.45); overflow:hidden;
+  }
+  .logo-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+  .logo-fallback{font-weight:900;color:#04271b;font-size:22px}
+  .brand h1{margin:0;font-size:20px}
+  .brand p{margin:0;font-size:13px;color:rgba(255,255,255,0.92)}
+
+  .header-actions{margin-left:auto;display:flex;gap:12px;align-items:center}
+  .pill{display:inline-flex;gap:8px;align-items:center;padding:8px 12px;border-radius:999px;background:rgba(0,0,0,0.12);font-size:13px}
+  .btn{display:inline-flex;align-items:center;padding:10px 14px;border-radius:999px;text-decoration:none;color:var(--white);background:transparent;border:1px solid rgba(255,255,255,0.08);font-weight:600}
+  .btn.primary{background:var(--white);color:#074428;border:0;box-shadow:0 8px 20px rgba(2,6,10,0.5)}
+  .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.12)}
+
+  /* Main layout */
+  .main{display:grid;grid-template-columns:300px 1fr;gap:26px;padding:28px;background:linear-gradient(180deg, rgba(0,0,0,0.15), rgba(0,0,0,0.06))}
+
+  /* TOC */
+  nav.toc{position:sticky;top:22px;padding:12px}
+  .toc-item{
+    display:flex;gap:12px;align-items:center;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.01));
+    padding:12px;border-radius:999px;margin-bottom:12px;border:1px solid rgba(255,255,255,0.03);cursor:pointer;
+    transition:transform .12s ease, box-shadow .12s ease, border-color .12s ease, background .12s ease;
+  }
+  /* ORANGE hover as requested */
+  .toc-item:hover{
+    transform:translateY(-4px);
+    box-shadow:0 12px 30px rgba(249,115,22,0.35); /* orange glow */
+    border-color: var(--accent-orange);
+    background: linear-gradient(90deg, rgba(249,115,22,0.08), rgba(249,115,22,0.03));
+  }
+  .toc-item.active{background:linear-gradient(90deg, rgba(22,163,74,0.06), rgba(249,115,22,0.02));border-color:rgba(22,163,74,0.12)}
+  .toc-index{width:44px;height:44px;border-radius:999px;background:rgba(255,255,255,0.04);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--white)}
+  .toc-title{font-weight:700;font-size:14px}
+  .toc-sub{display:block;font-size:12px;color:var(--muted)}
+
+  /* Content area */
+  article.content{padding:8px 18px 22px}
+  .panel{
+    background: linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.06));
+    border-radius:10px;padding:22px;border:1px solid rgba(255,255,255,0.03);
+  }
+  .section{
+    padding:20px 0;border-bottom:1px dashed rgba(255,255,255,0.03);
+  }
+  .section:last-of-type{border-bottom:0}
+  .label-row{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+  .badge-dot{width:36px;height:36px;border-radius:999px;background:linear-gradient(180deg,#ecfdf3,#bbf7d0);color:#065f46;display:flex;align-items:center;justify-content:center;font-weight:800}
+  .kicker{font-size:12px;color:var(--muted);letter-spacing:0.12em;text-transform:uppercase}
+  h2{margin:6px 0 12px;font-size:20px;color:#fff}
+  p.lead{color:#cbd5e1;margin:0 0 12px}
+  ul{color:#cfd8dd;margin:8px 0 12px;padding-left:20px}
+  li{margin-bottom:8px}
+
+  .highlight{background:linear-gradient(180deg,#052b20,#063b2a);padding:12px;border-radius:10px;border:1px solid rgba(22,163,74,0.12);color:#e6fff2;margin:12px 0}
+
+  /* Cards row */
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0}
+  .card{background:linear-gradient(180deg, rgba(0,0,0,0.06), rgba(255,255,255,0.01));padding:16px;border-radius:10px;border:1px solid rgba(255,255,255,0.02)}
+  .card h3{margin:0 0 8px;color:var(--white)}
+  .card p{color:#cfd8dd}
+
+  /* certificate & badges */
+  .certificate img{max-width:100%;height:auto;border-radius:6px;border:6px solid #0b0b0b;box-shadow:0 8px 24px rgba(0,0,0,0.6)}
+  .store-badges{display:flex;gap:12px;margin-top:8px}
+  .store-badges img{height:44px;display:block}
+
+  /* Footer */
+  footer.site-footer{padding:18px 26px;background:linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.02));display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,0.02);color:var(--muted)}
+
+  /* back to top */
+  .back-top{position:fixed;right:18px;bottom:18px;width:44px;height:44px;border-radius:999px;background:var(--accent-orange);display:none;align-items:center;justify-content:center;color:#fff;font-weight:700;cursor:pointer;z-index:9999}
+
+  /* subtle certificate shake animation (continuous) */
+  @keyframes certShake {
+    0%   { transform: rotate(0deg) translate(0,0); }
+    20%  { transform: rotate(0.6deg) translate(1px, -1px); }
+    40%  { transform: rotate(-0.6deg) translate(-1px, 1px); }
+    60%  { transform: rotate(0.4deg) translate(1px, 1px); }
+    80%  { transform: rotate(-0.4deg) translate(-1px, -1px); }
+    100% { transform: rotate(0deg) translate(0,0); }
+  }
+  .certificate { animation: certShake 2.4s infinite ease-in-out; will-change: transform; }
+
+  /* Responsive */
+  @media (max-width:1000px){
+    .main{grid-template-columns:260px 1fr}
+    .logo-wrap{width:60px;height:60px}
+  }
+  @media (max-width:820px){
+    .main{grid-template-columns:1fr; padding:18px}
+    nav.toc{order:2;display:flex;flex-wrap:wrap;gap:10px}
+    .toc-item{width:48%}
+    .header-actions{display:flex;flex-wrap:wrap}
+  }
+  @media (max-width:420px){
+    .toc-item{width:100%}
+    .store-badges img{height:36px}
+  }
+
+.certificate img {
+  width: 75%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+</style>
+</head>
+
+<body>
+  <div class="page">
+    <div class="wrap">
+
+    <div class="container" role="main" aria-labelledby="about-title">
+
+      <!-- HEADER -->
+      <header class="site-header" role="banner">
+        <div class="brand">
+          <div class="logo-wrap" aria-hidden="false">
+            <!-- Logo image (use your path) -->
+            <img id="site-logo" src="./public/frontend/images/brand/tradeverse-logo.png" alt="TradeVerse logo"
+                 onerror="this.style.display='none';document.getElementById('logoFallback').style.display='block'">
+            <div id="logoFallback" class="logo-fallback" style="display:none">TV</div>
+          </div>
+          <div>
+            <h1 id="about-title">TradeVerse — About</h1>
+            <p>Secure cryptocurrency investing tools, clear reporting, and a modern UX.</p>
+          </div>
+        </div>
+
+        <div class="header-actions" role="navigation" aria-label="header actions">
+          <div class="pill" aria-hidden="true">● Last updated <strong style="margin-left:8px">06 Jan 2025</strong></div>
+          <a class="btn primary" href="index.html" id="homeBtn">← Back to TradeVerse</a>
+          <a class="btn ghost" href="#" id="printBtn">🖨 Print</a>
+        </div>
+      </header>
+
+
+      <!-- MAIN GRID -->
+      <div class="main">
+
+        <!-- LEFT: TOC -->
+        <nav class="toc" aria-label="Table of contents">
+          <div class="toc-item active" data-target="intro"><div class="toc-index">01</div><div><div class="toc-title">Intro &amp; Scope</div><span class="toc-sub">Who we are</span></div></div>
+          <div class="toc-item" data-target="collect"><div class="toc-index">02</div><div><div class="toc-title">Information We Collect</div><span class="toc-sub">What we collect</span></div></div>
+          <div class="toc-item" data-target="use"><div class="toc-index">03</div><div><div class="toc-title">How We Use Data</div><span class="toc-sub">Service & security</span></div></div>
+          <div class="toc-item" data-target="security"><div class="toc-index">04</div><div><div class="toc-title">Security &amp; Sharing</div><span class="toc-sub">Protection & vendors</span></div></div>
+          <div class="toc-item" data-target="cookies"><div class="toc-index">05</div><div><div class="toc-title">Cookies</div><span class="toc-sub">Your choices</span></div></div>
+          <div class="toc-item" data-target="rights"><div class="toc-index">06</div><div><div class="toc-title">Your Rights</div><span class="toc-sub">Control & requests</span></div></div>
+          <div class="toc-item" data-target="retention"><div class="toc-index">07</div><div><div class="toc-title">Data Retention</div><span class="toc-sub">How long we keep it</span></div></div>
+          <div class="toc-item" data-target="contact"><div class="toc-index">08</div><div><div class="toc-title">Contact</div><span class="toc-sub">Get in touch</span></div></div>
+        </nav>
+
+        <!-- RIGHT: CONTENT -->
+        <article class="content" aria-labelledby="about-title">
+          <div class="panel">
+
+            <section id="intro" class="section" aria-labelledby="intro-h">
+              <div class="label-row"><div class="badge-dot">01</div><div class="kicker">INTRODUCTION &amp; SCOPE</div></div>
+              <h2 id="intro-h">Welcome to TradeVerse</h2>
+              <p class="lead">At <strong>TradeVerse</strong>, protecting user data is part of our product. We design for security, compliance, and clarity.</p>
+              <div class="highlight">TradeVerse is built to help you invest confidently — privacy and security are not afterthoughts.</div>
+            </section>
+
+            <section id="collect" class="section" aria-labelledby="collect-h">
+              <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start">
+                <div style="flex:0 0 420px" aria-hidden="false">
+                  <!-- Certificate image (path updated to your supplied path) -->
+                  <div style="margin-left: -150px;" class="card certificate" role="img" aria-label="Certificate" >
+                    <img src="./public/frontend/images/site-section/certificate.jpeg" alt="Certificate">
+                  </div>
+                </div>
+
+                <div style="flex:1;min-width:220px">
+                  <div class="label-row"><div class="badge-dot">02</div><div class="kicker">INFORMATION WE COLLECT</div></div>
+                  <h2 id="collect-h">Information We Collect</h2>
+                  <p class="lead">We collect data necessary to deliver secure services, comply with law, and personalize the experience.</p>
+                  <ul>
+                    <li><strong>Account details:</strong> name, email, phone.</li>
+                    <li><strong>Verification (KYC):</strong> documents when required by regulation.</li>
+                    <li><strong>Usage & device data:</strong> for service quality and fraud detection.</li>
+                  </ul>
+                </div>
+              </div>
+            </section>
+
+            <section id="use" class="section" aria-labelledby="use-h">
+              <div class="label-row"><div class="badge-dot">03</div><div class="kicker">HOW WE USE DATA</div></div>
+              <h2 id="use-h">How We Use Your Data</h2>
+              <p>We use data to operate accounts, process transactions, secure the platform, and improve the product.</p>
+              <ul>
+                <li>Service delivery and account management</li>
+                <li>Security, fraud prevention and compliance</li>
+                <li>Product improvement and personalized insights</li>
+              </ul>
+            </section>
+
+            <section id="security" class="section" aria-labelledby="security-h">
+              <div class="label-row"><div class="badge-dot">04</div><div class="kicker">SECURITY &AMP; SHARING</div></div>
+              <h2 id="security-h">How We Protect &amp; Share Your Data</h2>
+              <p>We follow strict controls: encryption in transit & at rest, restricted access, monitoring, and regular audits. We never sell personal data.</p>
+            </section>
+
+            <section id="cookies" class="section" aria-labelledby="cookies-h">
+              <div class="label-row"><div class="badge-dot">05</div><div class="kicker">COOKIES &AMP; TRACKING</div></div>
+              <h2 id="cookies-h">Cookies & Tracking</h2>
+              <p class="lead">Cookies keep sessions secure and help measure performance. Non-essential cookies can be disabled in your browser.</p>
+            </section>
+
+            <section id="rights" class="section" aria-labelledby="rights-h">
+              <div class="label-row"><div class="badge-dot">06</div><div class="kicker">YOUR RIGHTS</div></div>
+              <h2 id="rights-h">Your Rights &amp; Choices</h2>
+              <p>Depending on your location you can request access, correction, deletion, portability, and restriction of your personal data.</p>
+            </section>
+
+            <section id="retention" class="section" aria-labelledby="retention-h">
+              <div class="label-row"><div class="badge-dot">07</div><div class="kicker">DATA RETENTION</div></div>
+              <h2 id="retention-h">Data Retention</h2>
+              <p>We retain personal data only as long as needed to provide services, meet legal obligations, and resolve disputes.</p>
+            </section>
+
+            <section id="contact" class="section" aria-labelledby="contact-h">
+              <div class="label-row"><div class="badge-dot">08</div><div class="kicker">CONTACT</div></div>
+              <h2 id="contact-h">Contact TradeVerse</h2>
+              <p class="lead">For privacy requests or general inquiries:</p>
+              <p><strong>Email:</strong> <a href="mailto:support@tradeverse.com" style="color:var(--accent-green)">
+  support@tradeverse.com
+</a>
+</p>
+               <p><strong>Phone:</strong> <a style="color:var(--accent-green)">+1(202) 773 5221</a></p>
+
+             
+            </section>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:18px">
+              <small style="color:var(--muted)">© <span id="year">2023</span> TradeVerse — All rights reserved</small>
+              <div>
+                <a class="btn ghost" href="privacy.html">Privacy</a>
+              </div>
+            </div>
+
+          </div>
+        </article>
+
+      </div>
+
+      <footer class="site-footer" role="contentinfo">
+        <div>
+          <strong>TradeVerse</strong><div style="color:var(--muted)">Secure crypto investing · support@tradeverse.com</div>
+        </div>
+      
+      </footer>
+
+    </div>
+  </div>
+
+  <div class="back-top" id="backTop" title="Back to top">↑</div>
+  
+  
+
+
+<script>
+  // small helpers
+  document.getElementById('year').textContent = new Date().getFullYear();
+  document.getElementById('printBtn').addEventListener('click', function(e){ e.preventDefault(); window.print(); });
+
+  // TOC behaviour: highlight and page scroll (single page scroll)
+  (function(){
+    const tocItems = document.querySelectorAll('.toc-item');
+    tocItems.forEach(item => {
+      item.addEventListener('click', function(){
+        tocItems.forEach(i => i.classList.remove('active'));
+        this.classList.add('active');
+        const id = this.getAttribute('data-target');
+        const el = document.getElementById(id);
+        if (!el) return;
+        const top = window.scrollY + el.getBoundingClientRect().top - 90;
+        window.scrollTo({ top, behavior: 'smooth' });
+      });
+    });
+  })();
+
+  // Back to top visibility
+  (function(){
+    const bt = document.getElementById('backTop');
+    function check() {
+      if (window.scrollY > 380) bt.style.display = 'flex'; else bt.style.display = 'none';
+    }
+    window.addEventListener('scroll', check);
+    bt.addEventListener('click', ()=>window.scrollTo({top:0,behavior:'smooth'}));
+    check();
+  })();
+
+  // Logo helper (if you want to change logo without editing HTML)
+  function setLogo(src, alt){
+    const img = document.getElementById('site-logo');
+    const fb = document.getElementById('logoFallback');
+    if(!img) return;
+    img.src = src;
+    if(alt) img.alt = alt;
+    img.style.display = 'block';
+    if(fb) fb.style.display = 'none';
+  }
+  window.setLogo = setLogo;
+
+  // Show fallback text if logo fails
+  document.getElementById('site-logo').addEventListener('error', function(){
+    const fb = document.getElementById('logoFallback');
+    if(fb) fb.style.display = 'block';
+    this.style.display = 'none';
+  });
+</script><!--Start of Tawk.to Script-->
+<script type="text/javascript">
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+(function(){
+var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+s1.async=true;
+s1.src='https://embed.tawk.to/6985dbd6d634cb1c37ee296c/1jgpe5flt';
+s1.charset='UTF-8';
+s1.setAttribute('crossorigin','*');
+s0.parentNode.insertBefore(s1,s0);
+})();
+</script>
+<!--End of Tawk.to Script-->
+
+<script>
+function googleTranslateElementInit() {
+  new google.translate.TranslateElement(
+    { pageLanguage: 'en', autoDisplay: false },
+    'google_translate_element'
+  );
+}
+</script>
+
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+</html>

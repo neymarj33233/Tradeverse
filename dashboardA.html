@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="responsive.css">
+
+  <link rel="stylesheet" href="language-switcher.css">
+
+<meta charset="UTF-8">
+<title>TradeVerse — Onboarding</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Inter,system-ui,Arial;
+  background:linear-gradient(135deg,#0b0f0d,#111);
+  color:#fff;
+}
+.container{
+  max-width:1100px;
+  margin:auto;
+  padding:40px 20px;
+}
+.card{
+  background:rgba(255,255,255,.04);
+  border-radius:18px;
+  padding:22px;
+  margin-bottom:24px;
+  box-shadow:0 20px 50px rgba(0,0,0,.6);
+}
+h1,h3{margin:0 0 12px}
+button{
+  background:#f97316;
+  border:none;
+  padding:12px 18px;
+  border-radius:10px;
+  font-weight:700;
+  color:#fff;
+  cursor:pointer;
+}
+button:hover{opacity:.9}
+.plans{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:14px;
+}
+.plan{
+  background:#151515;
+  padding:18px;
+  border-radius:14px;
+  text-align:center;
+  cursor:pointer;
+  border:2px solid transparent;
+}
+.plan.active{
+  border-color:#22c55e;
+  background:#0f1f16;
+}
+.input{
+  width:100%;
+  padding:12px;
+  border-radius:10px;
+  border:none;
+  margin-bottom:12px;
+}
+.status{font-weight:700;margin-top:10px}
+.success{color:#22c55e}
+.error{color:#ef4444}
+.hidden{display:none}
+#toast {
+  position: fixed;
+  bottom: 30px;
+  left: 30px;
+  background: #121212;
+  padding: 14px 18px;
+  border-radius: 12px;
+  display: none;
+  font-weight: 700;
+  box-shadow: 0 10px 30px rgba(0,0,0,.6);
+}
+
+/* ✅ success */
+#toast.success {
+  color: #22c55e;
+  border-left: 4px solid #22c55e;
+}
+
+/* ❌ error */
+#toast.error {
+  color: #ef4444;
+  border-left: 4px solid #ef4444;
+}
+
+code{color:#38bdf8}
+@keyframes noticeShake {
+  0% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+  100% { transform: translateX(0); }
+}
+.notice-shake {
+  animation: noticeShake 0.6s ease-in-out;
+}
+/* ===== MOBILE ZOOM FIX ===== */
+input,
+select,
+textarea,
+button {
+  font-size: 16px; /* prevents iOS auto-zoom */
+}
+
+/* labels should also be readable */
+label {
+  font-size: 14px;
+}
+/* ===== MOBILE OPTIMIZATION ===== */
+@media (max-width: 640px) {
+  .container {
+    padding: 20px 14px;
+  }
+
+  h1 {
+    font-size: 22px;
+  }
+
+  h3 {
+    font-size: 17px;
+  }
+
+  .card {
+    padding: 16px;
+    border-radius: 14px;
+  }
+
+  .plans {
+    grid-template-columns: 1fr; /* stack buttons */
+  }
+
+  .plan {
+    padding: 16px;
+    font-size: 15px;
+  }
+
+  #walletAddressBox > div {
+    flex-direction: column; /* address above copy */
+    align-items: stretch;
+  }
+
+  #walletAddress {
+    font-size: 15px;
+  }
+
+  #walletAddressBox button {
+    width: 100%;
+    margin-top: 8px;
+  }
+
+  #toast {
+    right: 50%;
+    transform: translateX(50%);
+    bottom: 20px;
+  }
+}
+/* ===== HOW TO DEPOSIT GUIDE ===== */
+.how-deposit-card{
+  background:linear-gradient(145deg,#0f172a,#020617);
+  border-radius:16px;
+  padding:14px;
+  margin-bottom:22px;
+  border:1px solid rgba(148,163,184,.15);
+}
+.how-deposit-toggle{
+  width:100%;
+  background:none;
+  border:none;
+  color:#e5e7eb;
+  font-weight:700;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  cursor:pointer;
+  font-size:15px;
+}
+.how-deposit-content{
+  display:none;
+  margin-top:12px;
+  font-size:13px;
+  line-height:1.7;
+  color:#cbd5f5;
+}
+.how-deposit-content.open{display:block}
+.how-deposit-steps{
+  padding-left:18px;
+}
+.how-deposit-steps li{
+  margin-bottom:8px;
+}
+.how-deposit-note{
+  margin-top:10px;
+  font-size:12px;
+  color:#94a3b8;
+}
+/* ===== HOW TO DEPOSIT ATTENTION ===== */
+@keyframes softPulse {
+  0% { transform: scale(1); box-shadow: 0 0 0 rgba(34,197,94,0); }
+  50% { transform: scale(1.015); box-shadow: 0 0 18px rgba(34,197,94,.35); }
+  100% { transform: scale(1); box-shadow: 0 0 0 rgba(34,197,94,0); }
+}
+
+.how-deposit-card{
+  background:linear-gradient(145deg,#0f172a,#020617);
+  border-radius:18px;
+  padding:16px;
+  margin-bottom:22px;
+  border:1px solid rgba(148,163,184,.15);
+  animation: softPulse 2.6s ease-in-out infinite;
+}
+
+.how-deposit-toggle{
+  width:100%;
+  background:none;
+  border:none;
+  color:#e5e7eb;
+  font-weight:800;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  cursor:pointer;
+  font-size:15px;
+}
+
+.how-deposit-content{
+  display:none;
+  margin-top:14px;
+  font-size:13px;
+  line-height:1.7;
+  color:#cbd5f5;
+}
+
+.how-deposit-content.open{
+  display:block;
+  animation:none; /* stop pulse when opened */
+}
+
+.how-deposit-steps{
+  padding-left:18px;
+}
+
+.how-deposit-steps li{
+  margin-bottom:9px;
+}
+
+.how-deposit-note{
+  margin-top:12px;
+  font-size:12px;
+  color:#94a3b8;
+}
+.wallet-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#walletAddress {
+  flex: 1;
+  background: #0b0f0d;
+  padding: 10px;
+  border-radius: 8px;
+
+  font-family: monospace;
+  font-size: 14px;
+
+  white-space: nowrap;     /* 👈 CRITICAL */
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#copyWalletBtnA {
+  flex-shrink: 0;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #1f2933;
+  color: #fff;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+@media (max-width: 640px) {
+  #toast {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    bottom: 100px; /* 👈 safely above mobile chat */
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container page">
+
+
+<h1 style="color: #22c55e;">Account Activation</h1> 
+<p>One-time onboarding — select plan, verify deposit, confirm email</p>
+
+<!-- TXID -->
+<div class="card">
+<h3>Your TXID</h3>
+<div id="txid"></div>
+<button onclick="copyTXID()">Copy TXID</button>
+</div>
+<!-- HOW TO DEPOSIT GUIDE -->
+<div class="how-deposit-card" id="howDepositCard">
+
+  <button class="how-deposit-toggle" onclick="toggleDepositGuide()">
+    <span>✨ How to Deposit — Step-by-Step</span>
+    <span id="depositArrow">▼</span>
+  </button>
+
+  <div class="how-deposit-content" id="depositGuide">
+    <ul class="how-deposit-steps">
+      <li><b>Step 1:</b> Copy your <b>TXID</b> displayed at the top of this page.
+      Scroll down to <b>"Deposit Verification"</b> and paste it there.</li>
+      <li><b>Step 2:</b> Scroll up and select a<b> "Capital Plan"</b>.</li>
+      <li><b>Step 3:</b> Choose a <b>Deposit Wallet</b> (USDT, Bitcoin, or Ethereum).</li>
+      <li><b>Step 4:</b> If depositing via <b>USDT</b>, select the chain type available.
+        (e.g. <code>TRC20</code>, <code>ERC20</code>,<code>APTOS</code>,<code>BEP20</code>).
+      </li>
+      <li><b>Step 5:</b> Copy the generated <b>TradeVerse wallet address</b>.</li>
+      <li><b>Step 6:</b> Go to a supported exchange
+        (<b>Binance</b>, <b>Bybit</b>, <b>OKX</b>, <b>KuCoin</b>).</li>
+      <li><b>Step 7:</b> Purchase crypto and send it to your copied TradeVerse wallet.</li>
+      <li><b>Step 8:</b>make sure your TXID is pasted below and click <b>Confirm Deposit</b>.</li>
+    </ul>
+
+    <div class="how-deposit-note">
+      ⏳ Deposits are verified shortly after confirmation.<br>
+      Need help? Contact support via chat or
+      <b>support@tradeverse.com</b>
+    </div>
+  </div>
+
+</div>
+
+<!-- PLAN -->
+<div class="card">
+<h3>Select Capital Plan</h3>
+<div class="plans">
+  <div class="plan" onclick="selectPlan(1000,this)">$1,000</div>
+  <div class="plan" onclick="selectPlan(5000,this)">$5,000</div>
+  <div class="plan" onclick="selectPlan(20000,this)">$20,000</div>
+  <div class="plan" onclick="selectPlan(200000,this)">$200,000</div>
+</div>
+<div id="planStatus" class="status"></div>
+</div>
+
+<!-- WALLET -->
+<!-- WALLET -->
+<div class="card">
+  <h3>Select Deposit Wallet</h3>
+
+  <div class="plans">
+    <div class="plan wallet-option" onclick="selectWallet('BTC', this)">Bitcoin (BTC)</div>
+    <div class="plan wallet-option" onclick="selectWallet('ETH', this)">Ethereum (ETH)</div>
+    <div class="plan wallet-option" onclick="selectWallet('USDT', this)">USDT</div>
+  </div>
+
+  <!-- USDT CHAIN -->
+  <div id="usdtChainBox" class="hidden" style="margin-top:14px">
+    <label>Chain Type</label>
+    <select id="usdtChain" class="input"></select>
+  </div>
+
+  <!-- WALLET ADDRESS -->
+  <div id="walletBox" class="hidden" style="margin-top:14px">
+    <label>Deposit Address</label>
+
+    <div class="wallet-row">
+      <span id="walletAddress"></span>
+      <button id="copyWalletBtnA">COPY</button>
+    </div>
+
+    <div id="copyStatusA"
+      style="font-size:12px;color:#22c55e;margin-top:6px;display:none;">
+      Address copied
+    </div>
+  </div>
+</div>
+
+
+  <div id="walletDetails" class="status hidden" style="margin-top:14px">
+   <!-- WALLET ADDRESS -->
+<div id="walletBox" class="hidden" style="margin-top:10px">
+  <label>Deposit Address</label>
+
+  <div class="wallet-row">
+  <!-- WALLET ADDRESS -->
+<div id="walletBox" class="hidden" style="margin-top:10px">
+  <label>Deposit Address</label>
+
+  <div class="wallet-row">
+    <span id="walletAddress"></span>
+    <button id="copyWalletBtnA">COPY</button>
+  </div>
+
+  <div id="copyStatusA"
+       style="font-size:12px;color:#22c55e;margin-top:6px;display:none;">
+    Address copied
+  </div>
+</div>
+
+    <button id="copyWalletBtnA">COPY</button>
+  </div>
+
+  <div id="copyStatusA"
+       style="font-size:12px;color:#22c55e;margin-top:6px;display:none;">
+    Address copied
+  </div>
+</div>
+</div>
+
+    <!-- USDT CHAIN -->
+    <div id="usdtChainBox" class="hidden" style="margin-top:14px">
+      <label style="font-size:13px">Chain Type</label>
+      <select id="usdtChain" class="input"></select>
+    </div>
+
+    <!-- ADDRESS -->
+    <!-- ADDRESS -->
+<div id="walletAddressBox" class="hidden" style="margin-top:14px">
+  <label style="font-size:13px">Deposit Address</label>
+
+  <div style="
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-top:6px;
+  ">
+    <div
+      id="walletAddress"
+      style="
+        flex:1;
+        background:#0b0b0b;
+        color:#fff;
+        padding:14px;
+        border-radius:10px;
+        font-family:monospace;
+        font-size:16px;
+        line-height:1.6;
+      "
+    ></div>
+
+    <button
+      type="button"
+      onclick="copyWalletAddress()"
+      style="
+        padding:12px 14px;
+        border-radius:10px;
+        border:none;
+        background:#22c55e;
+        color:#000;
+        font-weight:800;
+        cursor:pointer;
+        white-space:nowrap;
+      "
+    >
+      Copy
+    </button>
+  </div>
+</div>
+
+  </div>
+</div>
+
+
+
+<!-- DEPOSIT -->
+<div class="card">
+<h3>Deposit Verification</h3>
+<input id="txidInput" class="input" placeholder="Paste your TXID">
+<button onclick="submitDeposit()">Confirm Deposit</button>
+<div id="depStatus" class="status"></div>
+</div>
+
+<!-- EMAIL CODE -->
+<div class="card hidden" id="codeBox">
+<h3>Email Verification</h3>
+<p>Enter the verification code sent to your email</p>
+<input id="codeInput" class="input" placeholder="Enter verification code">
+<button onclick="verifyCode()">Verify & Continue</button>
+<div id="codeStatus" class="status"></div>
+</div>
+
+</div>
+
+<div id="toast"></div>
+
+<!-- LOCK BANNER -->
+<div id="lockBanner" style="
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.85);
+  color:#fff;
+  z-index:9999;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:30px;
+">
+
+  <div style="max-width:520px">
+    <h2 style="color:#ef4444">Account Temporarily Suspended</h2>
+    <p style="margin-top:14px;font-size:15px;line-height:1.6">
+      Your account has been temporarily suspended due to suspicious or
+      irregular activity detected on your profile.
+      <br><br>
+      For your security, all trading activities have been restricted.
+      Please contact TradeVerse Support for further assistance.
+    </p>
+    <p style="margin-top:18px;font-weight:700">
+      📧 support@tradeverse.com
+    </p>
+  </div>
+</div>
+<!-- LOGIN NOTICE OVERLAY -->
+<div id="loginNoticeOverlay" style="
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.75);
+  backdrop-filter:blur(6px);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:10000;
+">
+  <div style="
+    background:#121212;
+    padding:28px;
+    border-radius:18px;
+    width:440px;
+    max-width:92%;
+    box-shadow:0 20px 60px rgba(0,0,0,.8);
+  ">
+    <h2 style="margin-top:0">Important Notice</h2>
+
+    <p style="font-size:14px;line-height:1.7;color:#d1d5db">
+      This page displays your <b>TXID</b>,
+      which is a unique identifier assigned to your account.
+      <br><br>
+      ⚠️ <b>Do not deposit funds</b> to any wallet address other than the one
+      shown on this page.
+      <br><br>
+      Deposits sent to an incorrect wallet address
+      <b>cannot be recovered</b>.
+      <br><br>
+      If you are instructed to deposit to a different wallet address,
+      please contact <b>support@tradeverse.com</b>.
+    </p>
+
+    <button onclick="acceptLoginNotice()" style="
+      margin-top:20px;
+      width:100%;
+      padding:14px;
+      border:none;
+      border-radius:10px;
+      background:#22c55e;
+      color:#000;
+      font-weight:800;
+      cursor:pointer;
+    ">
+      I Understand
+    </button>
+  </div>
+</div>
+
+<script type="module">
+/* =========================================================
+   TRADEVERSE — DASHBOARD A (ONBOARDING)
+   FIREBASE ONLY — CLEAN, SAFE, NO AUTO-SUSPEND
+========================================================= */
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.8.0/firebase-app.js";
+import {
+  getAuth,
+  onAuthStateChanged,
+  signOut
+} from "https://www.gstatic.com/firebasejs/12.8.0/firebase-auth.js";
+import {
+  getFirestore,
+  doc,
+  getDoc,
+  updateDoc,
+  serverTimestamp,
+  collection,
+  query,
+  where,
+  getDocs
+} from "https://www.gstatic.com/firebasejs/12.8.0/firebase-firestore.js";
+
+/* ================= FIREBASE INIT ================= */
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCXXxFkYZUaKp9q8j_nrsOveEbPT-OJOpw",
+  authDomain: "tradeverse-c0b35.firebaseapp.com",
+  projectId: "tradeverse-c0b35",
+  storageBucket: "tradeverse-c0b35.firebasestorage.app",
+  messagingSenderId: "658505486048",
+  appId: "1:658505486048:web:5063ec9066b92de6b3ca85",
+  measurementId: "G-6DPL4959LJ"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+/* ================= STATE ================= */
+
+let currentUser;
+let userRef;
+let userData = {};
+
+/* ================= AUTH GUARD ================= */
+
+onAuthStateChanged(auth, async (fbUser) => {
+  if (!fbUser) {
+    location.href = "login.html";
+    return;
+  }
+
+  currentUser = fbUser;
+  userRef = doc(db, "users", fbUser.uid);
+
+  const snap = await getDoc(userRef);
+  if (!snap.exists()) {
+    await signOut(auth);
+    location.href = "login.html";
+    return;
+  }
+
+  userData = snap.data() || {};
+
+  if (userData.onboardingCompleted === true) {
+    location.href = "dashboardB.html";
+    return;
+  }
+
+  initUI();
+});
+
+/* ================= HELPERS ================= */
+
+/* 🔐 BULLETPROOF TXID (UID + TIME + CRYPTO RANDOM) */
+function genTXID(uid) {
+  const rand = crypto.getRandomValues(new Uint32Array(1))[0]
+    .toString(36)
+    .toUpperCase()
+    .slice(0, 6);
+
+  const time = Date.now().toString(36).toUpperCase().slice(-6);
+  const id = uid.slice(0, 6).toUpperCase();
+
+  return `TX-${id}-${time}-${rand}`;
+}
+
+async function saveUser(data) {
+  await updateDoc(userRef, {
+    ...data,
+    updatedAt: serverTimestamp()
+  });
+}
+
+function toast(msg, type = "success") {
+  const t = document.getElementById("toast");
+  if (!t) return;
+
+  t.textContent = msg;
+  t.className = "";          // reset old state
+  t.classList.add(type);     // success | error
+  t.style.display = "block";
+
+  setTimeout(() => {
+    t.style.display = "none";
+  }, 3000);
+}
+
+/* ================= INIT ================= */
+
+async function initUI() {
+  /* ===== TXID (GENERATE ONCE, ALWAYS RENDER) ===== */
+  if (typeof userData.txid !== "string" || userData.txid.length < 12) {
+    const txid = genTXID(currentUser.uid);
+    await saveUser({ txid });
+    userData.txid = txid;
+  }
+
+  const txidEl = document.getElementById("txid");
+  if (txidEl) txidEl.textContent = userData.txid;
+
+  /* ===== ACCOUNT LOCK BANNER ===== */
+// 🔓 DO NOT BLOCK UI DURING ONBOARDING
+const banner = document.getElementById("lockBanner");
+if (banner) banner.style.display = "none";
+
+}
+
+/* ================= PLANS ================= */
+
+window.selectPlan = async function (amount, el) {
+  document.querySelectorAll(".plan").forEach(p =>
+    p.classList.remove("active")
+  );
+  if (el) el.classList.add("active");
+
+  await saveUser({
+    plan: amount,
+    balance: amount
+  });
+
+  userData.plan = amount;
+  userData.balance = amount;
+
+  const ps = document.getElementById("planStatus");
+  if (ps) ps.innerText = "Selected plan: $" + amount.toLocaleString();
+};
+
+/* ================= WALLET ================= */
+
+let walletConfig = null;
+
+async function loadWalletConfig() {
+  if (walletConfig) return walletConfig;
+
+  const snap = await getDoc(doc(db, "config", "wallets"));
+  if (!snap.exists()) return null;
+
+  walletConfig = snap.data();
+  return walletConfig;
+}
+window.selectWallet = async function (type, el) {
+  const config = await loadWalletConfig();
+  if (!config) return;
+
+  const walletBox = document.getElementById("walletBox");
+  const walletText = document.getElementById("walletAddress");
+  const usdtBox = document.getElementById("usdtChainBox");
+function buildUSDTChains(usdtObj) {
+  const sel = document.getElementById("usdtChain");
+  const walletBox = document.getElementById("walletBox");
+  const walletText = document.getElementById("walletAddress");
+
+  sel.innerHTML = `<option value="">Select Chain</option>`;
+
+  Object.keys(usdtObj).forEach(chain => {
+    sel.innerHTML += `<option value="${chain}">${chain}</option>`;
+  });
+
+  sel.onchange = () => {
+    if (!sel.value) {
+      walletText.innerText = "";
+      walletBox.classList.add("hidden");
+      return;
+    }
+
+    walletText.innerText =
+      usdtObj[sel.value] || "Wallet unavailable. Contact support.";
+
+    walletBox.classList.remove("hidden");
+  };
+}
+
+  // 🔄 RESET EVERYTHING FIRST (CRITICAL)
+  walletBox.classList.add("hidden");
+  usdtBox.classList.add("hidden");
+  walletText.innerText = "";
+
+  // 🔦 UI ACTIVE STATE (optional but recommended)
+  document.querySelectorAll(".wallet-option")?.forEach(b =>
+    b.classList.remove("active")
+  );
+  if (el) el.classList.add("active");
+
+  if (!type) return;
+
+  // 🟢 USDT → show chain selector
+  if (type === "USDT") {
+    const chains = Object.keys(config.USDT || {});
+    if (!chains.length) return;
+
+    buildUSDTChains(config.USDT);
+    usdtBox.classList.remove("hidden");
+    return;
+  }
+
+  // 🟢 BTC / ETH → show wallet immediately
+  walletText.innerText =
+    config[type] || "Wallet unavailable. Contact support.";
+
+  walletBox.classList.remove("hidden");
+};
+
+/* ================= VERIFY (FIXED & SAFE) ================= */
+
+window.verifyCode = async function () {
+  console.log("verifyCode clicked");
+
+  const input = document.getElementById("codeInput");
+  if (!input) return;
+
+  const code = input.value.trim().toUpperCase();
+  if (!code) {
+    toast("Enter verification code", "error");
+    return;
+  }
+
+  // 🔍 CHECK CODE IN FIRESTORE
+  const q = query(
+    collection(db, "verificationCodes"),
+    where("code", "==", code),
+    where("used", "==", false)
+  );
+
+  const snap = await getDocs(q);
+
+  if (snap.empty) {
+    toast("Invalid or already used code", "error");
+    return;
+  }
+
+  // ✅ MARK CODE AS USED
+  const codeDoc = snap.docs[0];
+  await updateDoc(codeDoc.ref, { used: true });
+
+  // ✅ COMPLETE ONBOARDING
+  await saveUser({
+    onboardingCompleted: true
+  });
+
+  toast("Onboarding complete", "success");
+
+  setTimeout(() => {
+    location.href = "dashboardB.html";
+  }, 1200);
+};
+
+
+ 
+/* ================= UI HELPERS ================= */
+
+window.copyTXID = function () {
+  const tx = document.getElementById("txid")?.innerText;
+  if (!tx) return;
+  navigator.clipboard.writeText(tx);
+  toast("TXID copied");
+};
+
+window.copyWalletAddress = function () {
+  const wa = document.getElementById("walletAddress")?.innerText;
+  if (!wa) return;
+  navigator.clipboard.writeText(wa);
+  toast("Wallet address copied");
+};
+
+window.toggleDepositGuide = function () {
+  const guide = document.getElementById("depositGuide");
+  const arrow = document.getElementById("depositArrow");
+  if (!guide) return;
+  guide.classList.toggle("open");
+  if (arrow) arrow.textContent = guide.classList.contains("open") ? "▲" : "▼";
+};
+
+window.acceptLoginNotice = function () {
+  const o = document.getElementById("loginNoticeOverlay");
+  if (o) o.style.display = "none";
+};
+window.submitDeposit = function () {
+  const input = document.getElementById("txidInput");
+  if (!input) return;
+
+  /* 🚨 PLAN REQUIRED CHECK */
+  if (!userData.plan || Number(userData.plan) <= 0) {
+    toast(
+      "Please select the plan amount you deposited",
+      "error"
+    );
+    return;
+  }
+
+  const entered = input.value.trim().toUpperCase();
+  const real = (userData.txid || "").toUpperCase();
+
+  if (!entered) {
+    toast("Paste your TXID first", "error");
+    return;
+  }
+
+  if (entered !== real) {
+    toast(
+      "Invalid TXID — please paste the one assigned to your account",
+      "error"
+    );
+    input.classList.add("notice-shake");
+    setTimeout(() => input.classList.remove("notice-shake"), 600);
+    return;
+  }
+
+  toast(
+    "TXID verified. Deposit submitted for confirmation.",
+    "success"
+  );
+
+  document.getElementById("codeBox")?.classList.remove("hidden");
+};
+
+document.addEventListener("click", async (e) => {
+  if (e.target.id !== "copyWalletBtnA") return;
+
+  const text = document.getElementById("walletAddress")?.innerText;
+  if (!text) return;
+
+  try {
+    await navigator.clipboard.writeText(text);
+
+    const status = document.getElementById("copyStatusA");
+    if (status) {
+      status.style.display = "block";
+      setTimeout(() => status.style.display = "none", 2000);
+    }
+  } catch {
+    alert("Failed to copy wallet address");
+  }
+});
+
+</script>
+
+
+<!--Start of Tawk.to Script-->
+<script type="text/javascript">
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+(function(){
+var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+s1.async=true;
+s1.src='https://embed.tawk.to/6985dbd6d634cb1c37ee296c/1jgpe5flt';
+s1.charset='UTF-8';
+s1.setAttribute('crossorigin','*');
+s0.parentNode.insertBefore(s1,s0);
+})();
+</script>
+<!--End of Tawk.to Script-->
+</body>

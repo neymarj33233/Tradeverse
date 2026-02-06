@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="responsive.css">
+
+  <link rel="stylesheet" href="language-switcher.css">
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Plan — TradeVerse</title>
+<style>
+  :root{
+    --dark-bg: #0b0b0c;
+    --panel-bg: #0f1112;
+    --muted: #9aa4ad;
+    --white: #ffffff;
+    --orange-500: #f97316;
+    --orange-600: #d95a14;
+    --green-600: #16a34a;
+    --green-700: #0f7f4f;
+    --card-radius: 18px;
+    --maxW: 1200px;
+  }
+
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial;}
+  body{
+    background: linear-gradient(180deg,#0b0b0c 0%, #0f1112 100%);
+    color:var(--white);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    line-height:1.45;
+  }
+
+  /* Container */
+  .wrap{min-height:100vh;padding:40px 20px;display:flex;justify-content:center}
+  .container{width:100%;max-width:var(--maxW);}
+
+  /* Header */
+  header.site-header{
+    display:flex;align-items:center;gap:20px;padding:18px 18px 28px;border-radius:12px;
+    background: linear-gradient(90deg, rgba(8,8,8,0.22), rgba(0,0,0,0.12));
+    margin-bottom:28px;
+  }
+  .brand{display:flex;gap:18px;align-items:center}
+  .logo-wrap{
+    width:72px;height:72px;border-radius:14px;flex:0 0 72px;
+    background:linear-gradient(180deg,#123e26,#0f7f4f);
+    display:flex;align-items:center;justify-content:center;overflow:hidden;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+  }
+  .logo-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+  .brand h1{margin:0;font-size:22px}
+  .brand p{margin:0;font-size:13px;color:var(--muted)}
+
+  .header-actions{margin-left:auto;display:flex;gap:12px;align-items:center}
+  .btn{display:inline-flex;align-items:center;padding:10px 14px;border-radius:999px;text-decoration:none;color:var(--white);background:transparent;border:1px solid rgba(255,255,255,0.06);font-weight:600;cursor:pointer}
+  .btn.primary{background:var(--orange-500); color:#fff; box-shadow: 0 8px 40px rgba(249,115,22,0.12)}
+  .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06)}
+
+  /* Section heading */
+  .section-head{text-align:center;margin-bottom:24px}
+  .eyebrow{display:inline-block;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,0.03);color:var(--muted);font-size:12px;margin-bottom:12px}
+  h2.title{font-size:40px;margin:6px 0 12px}
+  p.lead{text-align:center;color:var(--muted);max-width:900px;margin:0 auto 28px}
+
+  /* Plans grid */
+  .plans-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-bottom:42px;
+  }
+  /* single plan card */
+  .plan-card{
+    border-radius:var(--card-radius);
+    padding:28px;
+    min-height:420px;
+    position:relative;
+    overflow:visible;
+    cursor:pointer;
+    transition:transform .28s cubic-bezier(.2,.9,.2,1), box-shadow .28s ease, background .28s ease, color .18s ease;
+    border:1px solid rgba(255,255,255,0.03);
+    /* default orange background */
+    background: linear-gradient(135deg, rgba(249,115,22,0.95), rgba(217,90,20,0.85));
+    color:#111;
+    box-shadow: 0 18px 50px rgba(249,115,22,0.08), inset 0 1px 0 rgba(255,255,255,0.03);
+  }
+
+  /* orange card content when not selected: use darker text for contrast */
+  .plan-card .title{font-size:28px;margin:0 0 14px;font-weight:800;color:#fff}
+  .plan-card .was{color:rgba(17,17,17,0.45);text-decoration:line-through;font-weight:700}
+  .plan-card .price{font-size:28px;font-weight:900;margin:6px 0 22px;color:#fff}
+  .plan-features{color:rgba(255,255,255,0.95);list-style:none;padding-left:0;margin:6px 0 28px}
+  .plan-features li{display:flex;gap:10px;align-items:flex-start;margin-bottom:14px;color:rgba(17,17,17,0.92)}
+  .plan-features li .dot{min-width:26px;height:26px;border-radius:999px;background:#fff;color:var(--orange-500);display:flex;align-items:center;justify-content:center;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,0.2)}
+  .plan-cta{position:absolute;left:28px;bottom:28px}
+
+  /* Hover: entire card becomes green, text white, overlay orange glow behind */
+  .plan-card:hover,
+  .plan-card.selected{
+    transform:translateY(-8px) scale(1.01);
+    background: linear-gradient(135deg, rgba(22,163,74,0.98), rgba(15,127,64,0.95));
+    color:var(--white);
+    box-shadow: 0 24px 70px rgba(3,20,10,0.55), 0 8px 60px rgba(22,163,74,0.08);
+  }
+  .plan-card:hover .title,
+  .plan-card.selected .title { color: #fff; }
+
+  /* show orange ring / glow behind when hovered (accent) */
+  .plan-card:hover::after,
+  .plan-card.selected::after{
+    content:"";
+    position:absolute;
+    inset:-6px;
+    background: linear-gradient(90deg, rgba(249,115,22,0.06), rgba(249,115,22,0.12));
+    z-index:-1;border-radius:calc(var(--card-radius) + 6px);
+    box-shadow: 0 18px 40px rgba(249,115,22,0.08);
+    pointer-events:none;
+  }
+
+  /* when hover, make features text white */
+  .plan-card:hover .plan-features li,
+  .plan-card.selected .plan-features li { color: rgba(255,255,255,0.95); }
+  .plan-card:hover .plan-features li .dot,
+  .plan-card.selected .plan-features li .dot { background: #fff; color: var(--green-700); }
+
+  .choose-btn{
+    display:inline-block;padding:14px 26px;border-radius:12px;background:var(--orange-500);color:#fff;font-weight:800;text-decoration:none;box-shadow:0 16px 40px rgba(249,115,22,0.18);
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .plan-card:hover .choose-btn,
+  .plan-card.selected .choose-btn{
+    background:#fff;color:var(--green-700);box-shadow: 0 22px 46px rgba(2,6,10,0.28);
+  }
+
+  /* Vibration/shake on hover (and also when .shaking present) */
+  @keyframes vibrate {
+    0% { transform: translateY(-8px) rotate(0deg); }
+    10% { transform: translateY(-7px) rotate(-0.6deg); }
+    20% { transform: translateY(-9px) rotate(0.6deg); }
+    30% { transform: translateY(-8px) rotate(-0.7deg); }
+    40% { transform: translateY(-8px) rotate(0.6deg); }
+    50% { transform: translateY(-8px) rotate(0deg); }
+    100% { transform: translateY(-8px) rotate(0deg); }
+  }
+  /* apply vibrate on hover */
+  .plan-card:hover, .plan-card.selected { animation: vibrate .9s linear infinite; }
+
+  /* Certificate continuous gentle shake */
+  @keyframes cert-wiggle {
+    0% { transform: translateX(0px) rotate(0deg); }
+    25% { transform: translateX(2px) rotate(0.3deg); }
+    50% { transform: translateX(0px) rotate(0deg); }
+    75% { transform: translateX(-2px) rotate(-0.3deg); }
+    100% { transform: translateX(0px) rotate(0deg); }
+  }
+  .certificate { display:block; max-width:420px; border-radius:8px; overflow:hidden; background:#fff;padding:8px; }
+  .certificate img{width:100%;height:auto;display:block; animation: cert-wiggle 3.6s ease-in-out infinite; box-shadow:0 12px 30px rgba(0,0,0,0.6); }
+
+  /* newsletter */
+  .newsletter{
+    margin-top:44px;padding:36px;border-radius:24px;background:linear-gradient(90deg,#4b2f0f,#7d2b02);
+    display:flex;align-items:center;gap:24px;
+  }
+  .newsletter .text{flex:1;color:#fff}
+  .newsletter .field{flex:1;display:flex;gap:8px;align-items:center}
+  .newsletter input{flex:1;padding:14px 18px;border-radius:999px;border:0;outline:none}
+  .newsletter button{background:var(--orange-500);border:0;color:#fff;padding:12px 16px;border-radius:999px;cursor:pointer}
+
+  /* footer */
+  footer{margin-top:28px;padding:28px 12px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:18px}
+  footer .brand{gap:12px}
+  footer nav{display:flex;gap:12px}
+  footer a{color:var(--muted);text-decoration:none}
+
+  /* Responsive */
+  @media (max-width:1100px){
+    .plans-grid{grid-template-columns:repeat(2,1fr)}
+    .plan-card{min-height:420px}
+  }
+  @media (max-width:720px){
+    .plans-grid{grid-template-columns:1fr}
+    header.site-header{flex-wrap:wrap}
+    .newsletter{flex-direction:column;align-items:stretch}
+  }
+</style>
+</head>
+<body>
+ 
+
+  <div class="page">
+    <div class="wrap">
+      <div class="container">
+
+
+      <!-- Header -->
+      <header class="site-header" role="banner" aria-label="Site header">
+        <div class="brand">
+         <a href="index.html"><div class="logo-wrap" aria-hidden="false">
+            <img id="siteLogo" src="./public/frontend/images/brand/tradeverse-logo.png" alt="TradeVerse logo" onerror="this.style.display='none'">
+          </div></a> 
+          <div>
+            <h1>TradeVerse</h1>
+            <p>Secure cryptocurrency investing · modern UX</p>
+          </div>
+        </div>
+
+        <div class="header-actions" role="navigation" aria-label="header actions">
+          <a class="btn ghost" href="about.html">About</a>
+          <a class="btn primary" href="login.html">Login</a>
+        </div>
+      </header>
+
+      <!-- Heading -->
+      <section class="section-head" aria-labelledby="plans-title">
+        <div style="text-align:center">
+          <span class="eyebrow">PRICING PLAN</span>
+          <h2 id="plans-title" class="title">Best Plan For You</h2>
+          <p class="lead">Hand-picked investment plans — choose the duration and return structure that matches your goals.</p>
+        </div>
+      </section>
+
+      <!-- Plans grid -->
+      <section aria-label="plans">
+        <div class="plans-grid" id="plansGrid">
+
+          <!-- Card 1 -->
+          <article class="plan-card" data-plan="starter" tabindex="0" role="button" aria-pressed="false">
+            <div class="title" style="white-space: nowrap;">Short-term  Investment</div>
+            <div class="was">$2499.00</div>
+            <div class="price">$1000.00</div>
+
+            <ul class="plan-features" aria-hidden="false">
+              <li><div class="dot">✓</div><div><strong>Duration:</strong> 3-6 Months</div></li>
+              <li><div class="dot">✓</div><div><strong>Profit Return Type:</strong>One time</div></li>
+              <li><div class="dot">✓</div><div><strong>Top Up:</strong> Weekly/Monthly </div></li>
+              <li><div class="dot">✓</div><div><strong>Maximum Investment:</strong> $20000.00</div></li>
+              <li><div class="dot">✓</div><div><strong>Percentage Profit:</strong> 107.86%</div></li>
+            </ul>
+<br><br>
+            <div class="plan-cta"><a class="choose-btn" href="login.html">Choose Plan</a></div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="plan-card" data-plan="basic" tabindex="0" role="button" aria-pressed="false">
+            <div class="title" style="white-space: nowrap;">Short-term  Investment</div>
+            <div class="was">$7999.00</div>
+            <div class="price">$5000.00</div>
+
+            <ul class="plan-features">
+              <li><div class="dot">✓</div><div><strong>Duration:</strong> 3-6 Months</div></li>
+              <li><div class="dot">✓</div><div><strong>Profit Return Type:</strong> One Time</div></li>
+              <li><div class="dot">✓</div><div><strong>Top Up:</strong> Weekly/Monthly </div></li>
+              <li><div class="dot">✓</div><div><strong>Maximum Investment:</strong> $30000.00</div></li>
+              <li><div class="dot">✓</div><div><strong>Percentage Profit:</strong> 755.00%</div></li>
+            </ul>
+<br><br>
+            <div class="plan-cta"><a class="choose-btn" href="login.html">Choose Plan</a></div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="plan-card" data-plan="growth" tabindex="0" role="button" aria-pressed="false">
+            <div class="title" style="white-space: nowrap;">long-term investment</div>
+            <div class="was">$30999.00</div>
+            <div class="price">$20000.00</div>
+
+            <ul class="plan-features">
+              <li><div class="dot">✓</div><div><strong>Duration:</strong> 1 year</div></li>
+              <li><div class="dot">✓</div><div><strong>Profit Return Type:</strong> One Time</div></li>
+              <li><div class="dot">✓</div><div><strong>Top Up:</strong> Weekly/Monthly </div></li>
+              <li><div class="dot">✓</div><div><strong>Maximum Investment:</strong> $50000.00</div></li>
+              <li><div class="dot">✓</div><div><strong>Percentage Profit:</strong> 3020.00%</div></li>
+            </ul>
+<br><br>
+            <div class="plan-cta"><a class="choose-btn" href="login.html">Choose Plan</a></div>
+          </article>
+
+          <!-- Card 4 (centered below) -->
+          <article class="plan-card" data-plan="advanced" tabindex="0" role="button" aria-pressed="false" style="grid-column:2/span1; margin-top:12px">
+            <div class="title">long-term Investment</div>
+            <div class="was">$301999.00</div>
+            <div class="price">$200000.00</div>
+
+            <ul class="plan-features">
+              <li><div class="dot">✓</div><div><strong>Duration:</strong> 1 year</div></li>
+              <li><div class="dot">✓</div><div><strong>Profit Return Type:</strong> One Time</div></li>
+              <li><div class="dot">✓</div><div><strong>Top Up:</strong> Weekly/Monthly </div></li>
+              <li><div class="dot">✓</div><div><strong>Maximum Investment:</strong> $500000.00</div></li>
+              <li><div class="dot">✓</div><div><strong>Percentage Profit:</strong> 39260.00%</div></li>
+            </ul>
+<br><br>
+            <div class="plan-cta"><a class="choose-btn" href="login.html">Choose Plan</a></div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- Certificate + Info row -->
+      <section style="display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap;margin-top:12px">
+        <div>
+          <div class="certificate" aria-hidden="false" title="Certificate">
+            <img src="./public/frontend/images/site-section/certificate.jpeg" alt="TradeVerse Certificate">
+          </div>
+        </div>
+
+        <div style="flex:1;min-width:280px">
+          <h3 style="margin:0 0 8px">Our Platform Offers A Range Of Exceptional Features</h3>
+          <p style="margin:0 0 12px;color:var(--muted)">TradeVerse combines secure architecture, clear reporting, and powerful investment tools designed for modern traders and investors.</p>
+          <ul style="color:var(--muted);margin-top:8px">
+            <li>Bank-grade encryption & secure custody options</li>
+            <li>Intuitive dashboards and portfolio analytics</li>
+            <li>Regulatory compliance & KYC processes where required</li>
+          </ul>
+
+      
+        </div>
+      </section>
+
+      <!-- Newsletter -->
+      <section class="newsletter" aria-label="newsletter sign up">
+        <div class="text">
+          <h3 style="margin:0 0 8px">Stay connected with us for regular updates</h3>
+          <div style="color:rgba(255,255,255,0.9)">Get product news, policy updates, and curated market insights.</div>
+        </div>
+       <div class="field" role="form" aria-label="Subscribe form" style="flex-direction:column;align-items:stretch">
+  <div style="display:flex;gap:8px;align-items:center">
+    <input
+      id="emailField"
+      type="email"
+      placeholder="Enter Your Email..."
+      aria-label="Email address"
+    >
+    <button id="subscribeBtn" type="button" aria-label="Subscribe">→</button>
+  </div>
+
+  <small
+    id="emailError"
+    style="
+      display:none;
+      margin-top:6px;
+      color:#ff4d4f;
+      font-size:13px;
+    "
+  >
+    Please enter a valid email address
+  </small>
+</div>
+
+      </section>
+
+      <!-- Footer -->
+      <footer>
+        <div style="display:flex;gap:12px;align-items:center">
+          <div class="logo-wrap" style="width:46px;height:46px;border-radius:8px;box-shadow:none">
+            <img src="./public/frontend/images/brand/tradeverse-logo.png" alt="TradeVerse logo small" style="width:100%;height:100%;object-fit:cover">
+          </div>
+          <div>
+            <strong>TradeVerse</strong>
+            <div style="color:var(--muted)">Secure crypto investing · support@tradeverse.com</div>
+          </div>
+        </div>
+
+        <nav aria-label="Footer links">
+          <a href="privacy.html">Privacy</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+      </footer>
+
+          </div>
+    </div>
+  </div>
+
+<script>
+(function () {
+
+  /* ================= PLAN CARD SELECTION ================= */
+
+  const cards = document.querySelectorAll('.plan-card');
+  cards.forEach(card => {
+    card.addEventListener('click', function (e) {
+      if (e.target.closest('a')) return;
+
+      cards.forEach(c => {
+        c.classList.remove('selected');
+        c.setAttribute('aria-pressed', 'false');
+      });
+
+      this.classList.add('selected');
+      this.setAttribute('aria-pressed', 'true');
+    });
+
+    card.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        this.click();
+      }
+    });
+  });
+
+  /* ================= NEWSLETTER EMAIL ================= */
+
+  const emailInput = document.getElementById("emailField");
+  const btn = document.getElementById("subscribeBtn");
+  const error = document.getElementById("emailError");
+
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  btn.addEventListener("click", function () {
+    const email = emailInput.value.trim();
+
+    // reset state
+    error.style.display = "none";
+    emailInput.style.borderColor = "";
+
+    if (!email || !emailRegex.test(email)) {
+      error.style.display = "block";
+      emailInput.style.borderColor = "#ff4d4f";
+      return;
+    }
+
+    const subject = encodeURIComponent("TradeVerse Plan Inquiry");
+    const body = encodeURIComponent(
+      "Hello TradeVerse Support,\n\n" +
+      "My email is: " + email + "\n\n" +
+      "I’m interested in your investment plans.\n"
+    );
+
+    window.open(
+      "https://mail.google.com/mail/?view=cm&fs=1" +
+      "&to=support@tradeverse.com" +
+      "&su=" + subject +
+      "&body=" + body,
+      "_blank"
+    );
+  });
+
+})();
+</script><!--Start of Tawk.to Script-->
+<script type="text/javascript">
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+(function(){
+var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+s1.async=true;
+s1.src='https://embed.tawk.to/6985dbd6d634cb1c37ee296c/1jgpe5flt';
+s1.charset='UTF-8';
+s1.setAttribute('crossorigin','*');
+s0.parentNode.insertBefore(s1,s0);
+})();
+</script>
+<!--End of Tawk.to Script-->
+<!-- Hidden Google Translate Engine -->
+<div id="google_translate_element" style="display:none;"></div>
+<div id="google_translate_element" style="display:none;"></div>
+
+<script>
+function googleTranslateElementInit() {
+  new google.translate.TranslateElement(
+    { pageLanguage: 'en', autoDisplay: false },
+    'google_translate_element'
+  );
+}
+</script>
+
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+<script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.8.0/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.8.0/firebase-analytics.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  const firebaseConfig = {
+    apiKey: "AIzaSyCXXxFkYZUaKp9q8j_nrsOveEbPT-OJOpw",
+    authDomain: "tradeverse-c0b35.firebaseapp.com",
+    projectId: "tradeverse-c0b35",
+    storageBucket: "tradeverse-c0b35.firebasestorage.app",
+    messagingSenderId: "658505486048",
+    appId: "1:658505486048:web:5063ec9066b92de6b3ca85",
+    measurementId: "G-6DPL4959LJ"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+</script>
+</body>
+</html>

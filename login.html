@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="responsive.css">
+
+<meta charset="UTF-8">
+<title>TradeVerse | Login</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Inter,system-ui,Arial;
+  background:linear-gradient(135deg,#0b0b0b,#121212,#0b0b0b);
+  color:#fff;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.card{
+  width:420px;
+  background:linear-gradient(160deg,#121212,#1b1b1b);
+  border-radius:18px;
+  padding:30px;
+  box-shadow:0 30px 90px rgba(0,0,0,.75);
+}
+h1{text-align:center;margin:0}
+p{color:#aaa;text-align:center;font-size:14px;margin:8px 0 22px}
+label{display:block;font-size:13px;margin-top:12px}
+input{
+  width:100%;
+  padding:12px;
+  border-radius:8px;
+  border:none;
+  margin-top:6px;
+}
+button{
+  width:100%;
+  padding:14px;
+  margin-top:20px;
+  background:linear-gradient(90deg,#f97316,#16a34a);
+  border:none;
+  border-radius:10px;
+  color:#fff;
+  font-weight:700;
+  cursor:pointer;
+}
+.toggle{
+  margin-top:14px;
+  text-align:center;
+  font-size:13px;
+  color:#f97316;
+  cursor:pointer;
+}
+.strength{font-size:12px;margin-top:6px;font-weight:700}
+.error{font-size:12px;color:#ef4444;margin-top:6px}
+.loader{text-align:center;margin-top:18px;display:none}
+#toast{
+  position:fixed;
+  bottom:30px;
+  left:30px;
+  background:#121212;
+  color:#eb0c0c;
+  padding:14px 18px;
+  border-radius:10px;
+  display:none;
+  font-weight:600;
+}
+#toast{
+  position:fixed;
+  bottom:30px;
+  right:30px;
+  background:#121212;
+  color:#ebe70c;
+  padding:14px 18px;
+  border-radius:10px;
+  display:none;
+  font-weight:600;
+}
+
+/* 👇 ONLY the email becomes white */
+#toast .support-email{
+  color:#ffffff;
+  font-weight:700;
+}
+
+.home-link{
+  position:absolute;
+  top:18px;
+  left:18px;
+  text-decoration:none;
+  font-size:20px;
+  background:#1b1b1b;
+  padding:8px 10px;
+  border-radius:10px;
+  color:#fff;
+  box-shadow:0 8px 20px rgba(0,0,0,.6);
+  transition:transform .15s, opacity .15s;
+}
+.home-link:hover{
+  transform:scale(1.05);
+  opacity:.9;
+}
+
+</style>
+</head>
+ 
+<body>
+
+<div class="card">
+  <a href="login.html" class="home-link" title="Back to Home">🔙</a>
+
+<h1>TradeVerse</h1>
+<p>Do you have an account?</p>
+
+<div id="signup">
+<label>Full Name</label>
+<input id="suName">
+
+<label>Email</label>
+<input id="suEmail" placeholder="example@email.com">
+
+<label>Password</label>
+<input id="suPass" type="password">
+
+<label>Confirm Password</label>
+<input id="suConfirm" type="password">
+
+<div id="strength" class="strength"></div>
+<div id="match" class="error"></div>
+
+<button id="signupBtn">Create Account</button>
+<div class="toggle" onclick="toggle()">Already have an account? Login</div>
+</div>
+
+<div id="login" style="display:none">
+<label>Email</label>
+<input id="liEmail">
+<label>Password</label>
+<input id="liPass" type="password">
+<button id="loginBtn">Login</button>
+
+<div class="toggle" onclick="openForgot()">
+  Forgot password?
+</div>
+
+<div class="toggle" onclick="toggle()">
+  Create account
+</div>
+
+</div>
+<div id="forgot" style="display:none">
+
+  <h3 style="text-align:center">Reset Password</h3>
+  <p class="small" style="text-align:center">
+    Enter your new password and confirm it below.
+  </p>
+
+  <label>Email</label>
+  <input id="fpEmail" placeholder="example@email.com">
+
+  <label>New Password</label>
+  <input id="fpPass" type="password">
+
+  <label>Confirm Password</label>
+  <input id="fpConfirm" type="password">
+
+  <button onclick="submitReset()">Submit</button>
+
+  <div class="toggle" onclick="backToLogin()">Back to login</div>
+
+</div>
+
+<div id="verifyCode" style="display:none">
+
+  <h3 style="text-align:center">Verification Code</h3>
+  <p class="small" style="text-align:center">
+    Enter the verification code sent to you.
+  </p>
+
+  <input id="fpCode" placeholder="Enter verification code">
+
+  <button onclick="verifyResetCode()">Verify & Reset</button>
+
+</div>
+<div class="loader" id="loader">Signing in…</div>
+</div> <!-- ✅ CLOSES .card (ONLY ONCE) -->
+
+
+<div id="toast"></div>
+
+
+<script type="module">
+  import {
+  query,
+  where,
+  getDocs,
+  updateDoc
+} from "https://www.gstatic.com/firebasejs/12.8.0/firebase-firestore.js";
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.8.0/firebase-app.js";
+import {
+  getAuth,
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword
+} from "https://www.gstatic.com/firebasejs/12.8.0/firebase-auth.js";
+import {
+  getFirestore,
+  doc,
+  setDoc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/12.8.0/firebase-firestore.js";
+import {
+  addDoc,
+  collection
+} from "https://www.gstatic.com/firebasejs/12.8.0/firebase-firestore.js";
+
+/* ================= FIREBASE CONFIG ================= */
+const firebaseConfig = {
+  apiKey: "AIzaSyCXXxFkYZUaKp9q8j_nrsOveEbPT-OJOpw",
+  authDomain: "tradeverse-c0b35.firebaseapp.com",
+  projectId: "tradeverse-c0b35",
+  storageBucket: "tradeverse-c0b35.firebasestorage.app",
+  messagingSenderId: "658505486048",
+  appId: "1:658505486048:web:5063ec9066b92de6b3ca85"
+};
+
+/* ================= INIT ================= */
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+/* ================= TXID ================= */
+function genTXID(uid) {
+  const rand = crypto.getRandomValues(new Uint32Array(1))[0]
+    .toString(36)
+    .toUpperCase()
+    .slice(0, 6);
+
+  const time = Date.now().toString(36).toUpperCase().slice(-6);
+  const id = uid.slice(0, 6).toUpperCase();
+
+  return `TX-${id}-${time}-${rand}`;
+}
+
+/* ================= LOGIN ================= */
+document.getElementById("loginBtn").onclick = async () => {
+  const email = liEmail.value.trim().toLowerCase();
+  const password = liPass.value;
+
+  if (!email || !password) {
+    toast("Enter email and password");
+    return;
+  }
+
+  try {
+    const cred = await signInWithEmailAndPassword(auth, email, password);
+
+    if (cred.user.email === "admntradeverse@gmail.com") {
+      window.location.replace("admin.html");
+    } else {
+      window.location.replace("dashboardA.html");
+    }
+  } catch (err) {
+    toast("Invalid login details");
+  }
+};
+
+/* ================= SIGNUP ================= */
+document.getElementById("signupBtn").onclick = async () => {
+  const email = suEmail.value.trim().toLowerCase();
+  const password = suPass.value;
+  const confirm = suConfirm.value;
+  const fullName = suName.value.trim();
+
+  if (!validEmail(email)) {
+    toast("Enter a valid email address");
+    return;
+  }
+
+  if (password.length < 8) {
+    toast("Password must be at least 8 characters");
+    return;
+  }
+
+  if (password !== confirm) {
+    toast("Passwords do not match");
+    return;
+  }
+
+  try {
+    const cred = await createUserWithEmailAndPassword(auth, email, password);
+
+    const txid = genTXID(cred.user.uid);
+
+  await setDoc(doc(db, "users", cred.user.uid), {
+  email,
+  fullName,
+  txid,
+
+  // 🔐 account state
+  locked: false,
+  recycled: false,
+  botEnabled: true,
+
+  // 💰 financials
+  balance: 0,
+  profit: 0,
+
+  // 🔁 transactions
+  pendingWithdraw: [],
+  pendingTopUp: null,
+
+  // 🧭 onboarding
+  onboardingCompleted: false,
+
+  createdAt: serverTimestamp()
+});
+
+await addDoc(collection(db, "adminNotifications"), {
+  type: "NEW_USER",
+  name: fullName,
+  email,
+  uid: cred.user.uid,
+  createdAt: serverTimestamp()
+});
+
+    toast("Account created successfully. Please login.");
+    toggle();
+  } catch (err) {
+    toast(err.message);
+  }
+};
+let resetUserUID = null;
+let resetPassword = null;
+
+window.submitReset = async () => {
+  const email = fpEmail.value.trim().toLowerCase();
+  const pass  = fpPass.value;
+  const conf  = fpConfirm.value;
+
+  if (!email || !pass || !conf) {
+    toast("All fields are required to continue.");
+    return;
+  }
+
+  if (pass.length < 8) {
+    toast("Your new password must be at least 8 characters long.");
+    return;
+  }
+
+  if (pass !== conf) {
+    toast("The passwords you entered do not match.");
+    return;
+  }
+
+  // ✅ DO NOT QUERY USERS
+  resetPassword = pass;
+
+  document.getElementById("forgot").style.display = "none";
+  document.getElementById("verifyCode").style.display = "block";
+
+ function toast(msg, options = {}) {
+  const t = document.getElementById("toast");
+
+  t.innerHTML = msg;
+  t.style.display = "block";
+
+  // reset styles
+  t.style.opacity = "1";
+
+  // auto-close unless explicitly disabled
+  if (!options.persist) {
+    setTimeout(() => {
+      t.style.opacity = "0";
+      setTimeout(() => (t.style.display = "none"), 400);
+    }, options.duration || 5000);
+  }
+}
+toast(
+  "If an account exists for this email address, a verification code has been sent.<br>" +
+  "If you do not receive it within 3 minutes, please contact support.",
+  { persist: true }
+);
+
+};
+window.submitReset = submitReset;
+async function verifyResetCode() {
+
+  const code = fpCode.value.trim().toUpperCase();
+  if (!code) {
+    toast("Please enter the verification code.");
+    return;
+  }
+
+  const snap = await getDocs(
+    query(
+      collection(db, "verificationCodes"),
+      where("code", "==", code),
+      where("used", "==", false)
+    )
+  );
+
+  if (snap.empty) {
+    toast("The verification code is invalid or has expired.");
+    return;
+  }
+
+  // ✅ mark code as used
+  await updateDoc(snap.docs[0].ref, { used: true });
+
+  // ✅ log reset verification
+  await addDoc(collection(db, "adminNotifications"), {
+    type: "PASSWORD_RESET_SUCCESS",
+    email: fpEmail.value.trim().toLowerCase(),
+    createdAt: serverTimestamp()
+  });
+
+  // ✅ success message
+  toast("✅ Password reset successfully. Redirecting to login…");
+
+  // ⏳ smooth redirect to login
+  setTimeout(() => {
+    document.getElementById("verifyCode").style.display = "none";
+    document.getElementById("forgot").style.display = "none";
+    document.getElementById("login").style.display = "block";
+  }, 2000);
+};
+
+window.verifyResetCode = verifyResetCode;
+
+
+</script>
+<script>
+  function openForgot(){
+  signupBox.style.display = "none";
+  loginBox.style.display = "none";
+  document.getElementById("forgot").style.display = "block";
+}
+
+function backToLogin(){
+  document.getElementById("forgot").style.display = "none";
+  document.getElementById("verifyCode").style.display = "none";
+  loginBox.style.display = "block";
+}
+
+/* ================= ELEMENTS ================= */
+const signupBox = document.getElementById("signup");
+const loginBox  = document.getElementById("login");
+const strength  = document.getElementById("strength");
+const match     = document.getElementById("match");
+
+/* ================= TOGGLE ================= */
+function toggle(){
+  signupBox.style.display =
+    signupBox.style.display === "none" ? "block" : "none";
+  loginBox.style.display =
+    loginBox.style.display === "none" ? "block" : "none";
+}
+
+/* ================= EMAIL CHECK ================= */
+function validEmail(e){
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+}
+
+/* ================= PASSWORD STRENGTH ================= */
+suPass.oninput = () => {
+  const v = suPass.value;
+  let m = "", c = "";
+
+  if(v.length < 8){ m="Very Weak password"; c="#ef4444"; }
+  else if(!/\d/.test(v)){ m="Weak – add a number"; c="#f97316"; }
+  else if(!/[A-Z]/.test(v)){ m="Medium – add uppercase"; c="#eab308"; }
+  else if(!/\W/.test(v)){ m="Strong – add a symbol"; c="#22c55e"; }
+  else{ m="Very Strong password"; c="#38bdf8"; }
+
+  strength.textContent = m;
+  strength.style.color = c;
+};
+
+suConfirm.oninput = () => {
+  match.textContent =
+    suConfirm.value !== suPass.value ? "Passwords do not match" : "";
+};
+
+/* ================= TOAST ================= */
+function toast(msg){
+  const t = document.getElementById("toast");
+  t.innerHTML = msg;
+  t.style.display = "block";
+  setTimeout(() => t.style.display = "none", 5000);
+}
+
+
+</script>
+
+<script>
+function googleTranslateElementInit() {
+  new google.translate.TranslateElement(
+    { pageLanguage: 'en', autoDisplay: false },
+    'google_translate_element'
+  );
+}
+</script>
+
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+<!--Start of Tawk.to Script-->
+<script type="text/javascript">
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+(function(){
+var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+s1.async=true;
+s1.src='https://embed.tawk.to/6985dbd6d634cb1c37ee296c/1jgpe5flt';
+s1.charset='UTF-8';
+s1.setAttribute('crossorigin','*');
+s0.parentNode.insertBefore(s1,s0);
+})();
+</script>
+<!--End of Tawk.to Script-->
+</body>
+</html>

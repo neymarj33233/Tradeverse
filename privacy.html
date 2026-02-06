@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="responsive.css">
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — TradeVerse</title>
+
+  <link rel="stylesheet" href="language-switcher.css">
+
+  <style>
+    /* ALL YOUR CSS HERE — unchanged */
+  </style>
+</head>
+
+<!-- TradeVerse Privacy Policy – FULL REDESIGN (white, full-width header, single page scroll) -->
+<div id="tv-privacy-root">
+  <style>
+    /* ===== BASE PAGE RESET ===== */
+    :root {
+      --max-content-width: 1180px;
+      --accent-green: #16a34a;
+      --accent-green-2: #22c55e;
+      --muted: #6b7280;
+      --text: #0f172a;
+      --card-border: #e5e7eb;
+      --soft-green-bg: #ecfdf3;
+      --shadow: 0 18px 40px rgba(15,23,42,0.06);
+    }
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: #ffffff; /* full white page background as requested */
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+                   "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans",
+                   sans-serif;
+    }
+    #tv-privacy-root {
+      box-sizing: border-box;
+      min-height: 100vh;
+      padding: 0; /* header is full-width so we don't add outer padding to create white gutters */
+      display: block;
+    }
+
+    /* ===== FULL-WIDTH HEADER (touches screen edges) ===== */
+    .tv-pp-header-full {
+      width: 100%;
+      background: linear-gradient(135deg, var(--accent-green-2) 0%, var(--accent-green) 45%, #0f766e 100%);
+      color: #ecfdf3;
+      padding: 26px 0;
+      box-shadow: 0 6px 18px rgba(3, 45, 28, 0.08);
+    }
+
+    /* inner header container centers content but header background remains full width */
+    .tv-pp-header-inner {
+      max-width: var(--max-content-width);
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .tv-pp-left {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      min-width: 0;
+      margin-top: -10px;
+    }
+     .tv-pp-l{
+      margin-top: -50px;
+    }
+    .tv-pp-logo {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: radial-gradient(circle at 30% 0%, #bbf7d0 0, #16a34a 40%, #065f46 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 20px;
+      color: #022c22;
+      box-shadow: 0 8px 22px rgba(4,17,10,0.12);
+      flex: 0 0 auto;
+    }
+    .tv-pp-header-text h1 {
+      margin: 0 0 6px 0;
+      font-size: 20px;
+      color: #f0fff4;
+      line-height: 1.05;
+    }
+    .tv-pp-header-text p {
+      margin: 0;
+      color: rgba(236,253,243,0.9);
+      font-size: 13px;
+      max-width: 640px;
+    }
+
+    .tv-pp-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-left: 12px;
+    }
+    .tv-pp-pill {
+      background: rgba(6,78,59,0.28);
+      color: #dcfce7;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(187,247,208,0.6);
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .tv-pp-pill-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: #bbf7d0;
+      box-shadow: 0 0 8px rgba(187,247,208,0.9);
+      flex: 0 0 10px;
+    }
+
+    .tv-pp-actions {
+      display:flex;
+      gap:10px;
+      align-items:center;
+      margin-top: 10px;
+    }
+    .tv-pp-action-btn {
+      text-decoration: none;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:9px 14px;
+      border-radius:999px;
+      background: rgba(255,255,255,0.9);
+      color: #065f46;
+      border: 1px solid rgba(0,0,0,0.06);
+      box-shadow: 0 8px 20px rgba(3,45,28,0.06);
+      font-weight:600;
+      font-size:14px;
+    }
+    .tv-pp-action-btn.secondary {
+      background: rgba(6,95,70,0.2);
+      color: #f6fff7;
+      border: 1px solid rgba(255,255,255,0.12);
+      font-weight:500;
+    }
+
+    /* ===== MAIN CONTENT WRAPPER (centered, white card-style but full height scroll) ===== */
+    .tv-pp-container {
+      max-width: var(--max-content-width);
+      margin: 18px auto 60px;
+      padding: 0 20px;
+      box-sizing: border-box;
+    }
+
+    .tv-pp-card {
+      width: 100%;
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--card-border);
+      overflow: visible;
+      padding: 20px;
+    }
+
+    /* split layout for desktop: left TOC + right content */
+    .tv-pp-body {
+      display: block;
+    }
+    .tv-pp-grid {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 26px;
+      align-items: start;
+    }
+
+    /* TOC list */
+    .tv-pp-toc {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-right: 8px;
+    }
+
+    .tv-pp-toc-item {
+      display:flex;
+      gap:12px;
+      align-items:center;
+      background: #f9fafb;
+      border: 1px solid #e6f1ea;
+      padding: 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform .12s ease, box-shadow .12s ease;
+    }
+    .tv-pp-toc-item:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(13,18,20,0.04); }
+    .tv-pp-toc-item .index {
+      width:36px;
+      height:36px;
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background: var(--soft-green-bg);
+      color: var(--accent-green);
+      font-weight:700;
+      border: 1px solid #dff6e6;
+      flex: 0 0 36px;
+    }
+    .tv-pp-toc-item .meta { font-size:13px; color:var(--text); }
+    .tv-pp-toc-item .meta span { display:block; font-size:11px; color:var(--muted); margin-top:4px; }
+
+    .tv-pp-toc-item.active {
+      background: #ecfdf3;
+      border-color: #bbf7d0;
+    }
+
+    /* Content area (no inner scroll) */
+    .tv-pp-content {
+      background: #ffffff;
+      border-radius: 10px;
+      border: 1px solid var(--card-border);
+      padding: 18px 20px;
+    }
+    .tv-pp-section { margin-bottom: 22px; padding-bottom: 10px; border-bottom: 1px solid #f3f4f6; }
+    .tv-pp-section .tv-pp-section-label { display:flex; gap:8px; align-items:center; margin-bottom:8px; }
+    .tv-pp-section .chip { width:28px; height:28px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:var(--soft-green-bg); color:var(--accent-green); border:1px solid #dff6e6; font-weight:700; }
+    .tv-pp-section h2 { margin:6px 0 10px; font-size:18px; color:var(--text); }
+    .tv-pp-section p, .tv-pp-section li { color:var(--text); line-height:1.6; font-size:14px; }
+    .tv-pp-section ul { margin:8px 0 12px 18px; }
+
+    .tv-pp-highlight { background:var(--soft-green-bg); border:1px solid #bbf7d0; color:#065f46; padding:10px 12px; border-radius:10px; margin: 12px 0; }
+
+    .tv-pp-footer-note { font-size:13px; color:var(--muted); text-align:right; margin-top:8px; }
+
+    /* back to top bubble */
+    .tv-pp-top-bubble {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      width:44px;
+      height:44px;
+      border-radius:50%;
+      background:var(--accent-green);
+      color:white;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      box-shadow: 0 10px 26px rgba(3, 45, 28, 0.12);
+      cursor:pointer;
+      opacity:0;
+      visibility:hidden;
+      transition: opacity .18s ease, visibility .18s ease, transform .12s ease;
+      z-index: 9999;
+    }
+    .tv-pp-top-bubble.visible { opacity:1; visibility:visible; transform: translateY(-4px); }
+
+    /* ===== Responsive adjustments ===== */
+    @media (max-width: 1090px) {
+      .tv-pp-grid { grid-template-columns: 1fr; }
+      .tv-pp-toc { order: 2; display:flex; gap:12px; flex-wrap:wrap; }
+      .tv-pp-content { order: 1; }
+      .tv-pp-toc-item { flex: 1 1 calc(50% - 12px); }
+    }
+    @media (max-width: 640px) {
+      .tv-pp-header-text h1 { font-size:18px; }
+      .tv-pp-header-text p { font-size:13px; }
+      .tv-pp-meta { width:100%; justify-content:flex-end; }
+      .tv-pp-header-inner { padding-left: 14px; padding-right: 14px; }
+      .tv-pp-container { padding: 0 14px; margin-top: 12px; }
+      .tv-pp-card { padding: 14px; }
+      .tv-pp-toc-item { flex: 1 1 100%; }
+      .tv-pp-toc { gap: 10px; }
+    }
+
+    /* small print / utility */
+    .muted { color: var(--muted); font-size:13px; }
+    
+  </style>
+<body>
+  <!-- FULL WIDTH HEADER -->
+  <header class="tv-pp-header-full" role="banner" aria-label="TradeVerse header">
+    <div class="tv-pp-header-inner">
+      <div class="tv-pp-left">
+        <img class="tv-pp-l"src="./public/frontend/images/brand/tradeverse-logo.png" alt="" style="width: 100px">
+        <div class="tv-pp-header-text">
+          <h1>TradeVerse Privacy Policy</h1>
+          <p>Transparent, secure, and designed to protect your data while you invest with confidence.</p>
+          <div style="height:6px"></div>
+          <div class="tv-pp-meta" aria-hidden="true">
+            <div class="tv-pp-pill"><div class="tv-pp-pill-dot"></div><div style="font-size:13px"><strong>Last updated:</strong> <span style="margin-left:6px">06 January 2025</span></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tv-pp-actions" role="navigation" aria-label="policy actions">
+        <a id="tv-pp-back" class="tv-pp-action-btn" href="index.html" title="Back to homepage">← Back to TradeVerse</a>
+        <button id="tv-pp-print" class="tv-pp-action-btn secondary" aria-label="Print or download policy">🖨 Print / Download</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CENTERED CONTAINER -->
+  <div class="tv-pp-container" role="main">
+    <article class="tv-pp-card" aria-labelledby="policy-title">
+      <div class="tv-pp-body">
+        <div class="tv-pp-grid">
+          <!-- TOC Column -->
+          <nav class="tv-pp-toc" id="tv-pp-toc" aria-label="Table of contents">
+            <div class="tv-pp-toc-item active" data-target="tv-pp-intro" tabindex="0">
+              <div class="index">01</div>
+              <div class="meta"><strong>Intro & Scope</strong><span>Who we are & how this applies</span></div>
+            </div>
+            <div class="tv-pp-toc-item" data-target="tv-pp-info" tabindex="0">
+              <div class="index">02</div>
+              <div class="meta"><strong>Information We Collect</strong><span>What data we collect</span></div>
+            </div>
+            <div class="tv-pp-toc-item" data-target="tv-pp-use" tabindex="0">
+              <div class="index">03</div>
+              <div class="meta"><strong>How We Use Data</strong><span>Service delivery & improvement</span></div>
+            </div>
+            <div class="tv-pp-toc-item" data-target="tv-pp-sharing" tabindex="0">
+              <div class="index">04</div>
+              <div class="meta"><strong>Data Security & Sharing</strong><span>How we protect & when we share</span></div>
+            </div>
+            <div class="tv-pp-toc-item" data-target="tv-pp-cookies" tabindex="0">
+              <div class="index">05</div>
+              <div class="meta"><strong>Cookies & Tracking</strong><span>Your choices about cookies</span></div>
+            </div>
+            <div class="tv-pp-toc-item" data-target="tv-pp-rights" tabindex="0">
+              <div class="index">06</div>
+              <div class="meta"><strong>Your Rights & Choices</strong><span>Control your personal data</span></div>
+            </div>
+            <div class="tv-pp-toc-item" data-target="tv-pp-retention" tabindex="0">
+              <div class="index">07</div>
+              <div class="meta"><strong>Data Retention</strong><span>How long we keep data</span></div>
+            </div>
+            <div class="tv-pp-toc-item" data-target="tv-pp-changes" tabindex="0">
+              <div class="index">08</div>
+              <div class="meta"><strong>Changes & Contact</strong><span>Policy updates & how to reach us</span></div>
+            </div>
+          </nav>
+
+          <!-- CONTENT Column -->
+          <section class="tv-pp-content" id="tv-pp-content">
+            <!-- 1 Intro -->
+            <section class="tv-pp-section" id="tv-pp-intro" tabindex="-1">
+              <div class="tv-pp-section-label">
+                <div class="chip">01</div>
+                <div class="tv-pp-section-chip-title muted">Introduction & Scope</div>
+              </div>
+              <h2 id="policy-title">Welcome to TradeVerse</h2>
+              <p>
+                At <strong>TradeVerse</strong>, your privacy and trust are fundamental to everything we build.
+                This Privacy Policy explains how we collect, use, store, and protect your personal information
+                when you use our website, mobile applications, and investment services (collectively, the “Services”).
+              </p>
+              <p>
+                By accessing or using TradeVerse, you acknowledge that you have read and understood this Privacy Policy.
+                If you do not agree with any part of this Policy, please discontinue use of our Services.
+              </p>
+              <div class="tv-pp-highlight">
+                TradeVerse is designed to help you invest confidently. Protecting your information is not an afterthought—it is built into our platform from day one.
+              </div>
+            </section>
+
+            <!-- 2 Info We Collect -->
+            <section class="tv-pp-section" id="tv-pp-info" tabindex="-1">
+              <div class="tv-pp-section-label">
+                <div class="chip">02</div>
+                <div class="tv-pp-section-chip-title muted">Information We Collect</div>
+              </div>
+              <h2>Information We Collect</h2>
+              <p>We collect information in order to provide secure, compliant, and personalized investment services.</p>
+              <p><strong>2.1 Information you provide directly</strong></p>
+              <ul>
+                <li><strong>Account details:</strong> name, email, password, contact information when you create/manage your account.</li>
+                <li><strong>Identity & verification data:</strong> date of birth, address, ID numbers/scans for KYC/AML where required.</li>
+                <li><strong>Financial information:</strong> limited payment details needed to process deposits/withdrawals (full payment handled by partners).</li>
+                <li><strong>Support & communication:</strong> messages you send to support, surveys, feedback.</li>
+              </ul>
+              <p><strong>2.2 Information we collect automatically</strong></p>
+              <ul>
+                <li><strong>Usage data:</strong> pages visited, features used, clicks, session duration, referring URLs.</li>
+                <li><strong>Cookies & similar:</strong> small files on your device to remember preferences and secure sessions.</li>
+              </ul>
+              <p><strong>2.3 Information from third parties</strong></p>
+              <ul>
+                <li><strong>Payment processors & banks:</strong> payment confirmations and limited identifiers.</li>
+                <li><strong>Verification partners:</strong> KYC/AML and sanctions screening results.</li>
+                <li><strong>Analytics & advertising partners:</strong> aggregated/pseudonymous analytics data.</li>
+              </ul>
+            </section>
+
+            <!-- 3 How We Use Data -->
+            <section class="tv-pp-section" id="tv-pp-use" tabindex="-1">
+              <div class="tv-pp-section-label">
+                <div class="chip">03</div>
+                <div class="tv-pp-section-chip-title muted">How We Use Your Data</div>
+              </div>
+              <h2>How We Use Your Information</h2>
+              <p>We use your information only for legitimate purposes and in accordance with this Policy.</p>
+              <p><strong>3.1 Service delivery & account management</strong></p>
+              <ul>
+                <li>To create, verify and manage your TradeVerse account.</li>
+                <li>To process deposits, investments and withdrawals.</li>
+                <li>To provide dashboards, statements and performance insights.</li>
+              </ul>
+              <p><strong>3.2 Platform security & fraud prevention</strong></p>
+              <ul>
+                <li>To detect, prevent and investigate suspicious or fraudulent activity.</li>
+                <li>To enforce Terms of Use and comply with regulations.</li>
+              </ul>
+              <p><strong>3.3 Improving and personalizing the experience</strong></p>
+              <ul>
+                <li>To analyze product usage and build new features.</li>
+                <li>To personalize content and educational materials.</li>
+              </ul>
+              <p><strong>3.4 Communication with you</strong></p>
+              <ul>
+                <li>Transactional communications (confirmations, security alerts).</li>
+                <li>Service updates and educational content.</li>
+                <li>Marketing where permitted—opt out anytime in account settings.</li>
+              </ul>
+            </section>
+
+            <!-- 4 Security & Sharing -->
+            <section class="tv-pp-section" id="tv-pp-sharing" tabindex="-1">
+              <div class="tv-pp-section-label">
+                <div class="chip">04</div>
+                <div class="tv-pp-section-chip-title muted">Data Security & Sharing</div>
+              </div>
+              <h2>How We Protect & Share Your Data</h2>
+              <p><strong>4.1 Data security</strong></p>
+              <p>Protecting your information is a core priority. We use technical, organizational and physical safeguards such as:</p>
+              <ul>
+                <li>Encryption in transit and at rest where appropriate.</li>
+                <li>Access controls and authentication mechanisms.</li>
+                <li>Monitoring, logging, and security reviews.</li>
+              </ul>
+              <p><strong>4.2 When we share your information</strong></p>
+              <p>We do <strong>not</strong> sell your personal information. We may share it with:</p>
+              <ul>
+                <li><strong>Service providers:</strong> payment processors, cloud providers, analytics tools.</li>
+                <li><strong>Business transfers:</strong> in mergers, acquisitions or reorganizations, with protections to preserve rights.</li>
+              </ul>
+            </section>
+
+            <!-- 5 Cookies -->
+            <section class="tv-pp-section" id="tv-pp-cookies" tabindex="-1">
+              <div class="tv-pp-section-label">
+                <div class="chip">05</div>
+                <div class="tv-pp-section-chip-title muted">Cookies & Tracking</div>
+              </div>
+              <h2>Cookies & Tracking Technologies</h2>
+              <p>TradeVerse uses cookies and similar technologies to secure and improve our Services.</p>
+              <p><strong>5.1 Types of cookies we use</strong></p>
+              <ul>
+                <li><strong>Strictly necessary:</strong> secure login and core functionality.</li>
+                <li><strong>Performance & analytics:</strong> measure traffic and product performance.</li>
+                <li><strong>Preference:</strong> remember language, region and UI settings.</li>
+              </ul>
+              <p><strong>5.2 Your cookie choices</strong></p>
+              <p>Cookie banner on first visit; you can change choices via browser settings or cookie controls where available.</p>
+            </section>
+
+            <!-- 6 Rights -->
+            <section class="tv-pp-section" id="tv-pp-rights" tabindex="-1">
+              <div class="tv-pp-section-label">
+                <div class="chip">06</div>
+                <div class="tv-pp-section-chip-title muted">Your Rights & Choices</div>
+              </div>
+              <h2>Your Rights & Choices</h2>
+              <p>Depending on location you may have rights including:</p>
+              <ul>
+                <li><strong>Access</strong> – request a copy of your personal data.</li>
+                <li><strong>Correction</strong> – ask to correct inaccurate info.</li>
+                <li><strong>Deletion</strong> – request removal where no legal reason to retain.</li>
+                <li><strong>Restriction</strong>, <strong>Objection</strong>, <strong>Portability</strong>, and withdrawing consent.</li>
+              </ul>
+              <p>To exercise rights contact our Privacy Office (see below). We may verify identity before responding.</p>
+            </section>
+
+            <!-- 7 Retention -->
+            <section class="tv-pp-section" id="tv-pp-retention" tabindex="-1">
+              <div class="tv-pp-section-label">
+                <div class="chip">07</div>
+                <div class="tv-pp-section-chip-title muted">Data Retention</div>
+              </div>
+              <h2>How Long We Keep Your Data</h2>
+              <p>We retain personal data only as long as necessary to:</p>
+              <ul>
+                <li>Provide and improve Services.</li>
+                <li>Comply with legal, regulatory, tax and accounting obligations.</li>
+                <li>Resolve disputes and enforce agreements.</li>
+              </ul>
+              <p>When no longer needed, we delete or anonymize it securely.</p>
+            </section>
+
+            <!-- 8 Changes & Contact -->
+            <section class="tv-pp-section" id="tv-pp-changes" tabindex="-1">
+              <div class="tv-pp-section-label">
+                <div class="chip">08</div>
+                <div class="tv-pp-section-chip-title muted">Changes & Contact</div>
+              </div>
+              <h2>Changes to This Policy & Contacting TradeVerse</h2>
+              <p><strong>8.1 Changes to this Privacy Policy</strong></p>
+              <p>We may update this Policy. Material changes will update the "Last updated" date and may be communicated by email or via the platform.</p>
+              <p><strong>8.2 Contacting TradeVerse</strong></p>
+              <ul>
+                <li><strong>Email:</strong> <a class="tv-pp-link" href="mailto:privacy@tradeverse.com">support@tradeverse.com</a></li>
+                <li><strong>Phone:</strong> +1(202) 773 5221</li>
+              </ul>
+              <p>We aim to respond to privacy inquiries promptly and in accordance with applicable laws.</p>
+            </section>
+
+            <div class="tv-pp-footer-note">This Privacy Policy is intended to provide a clear and concise summary of how TradeVerse handles your data.</div>
+          </section>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- back-to-top bubble -->
+  <button class="tv-pp-top-bubble" id="tv-pp-top-bubble" aria-label="Back to top" >↑</button>
+
+  <script>
+    (function () {
+      // Elements
+      const toc = document.getElementById('tv-pp-toc');
+      const tocItems = Array.from(toc.querySelectorAll('.tv-pp-toc-item'));
+      const topBubble = document.getElementById('tv-pp-top-bubble');
+      const printBtn = document.getElementById('tv-pp-print');
+      const backBtn = document.getElementById('tv-pp-back');
+
+      // Smooth scroll to section on TOC click (page scroll only)
+      toc.addEventListener('click', function (e) {
+        const item = e.target.closest('.tv-pp-toc-item');
+        if (!item) return;
+        const targetId = item.getAttribute('data-target');
+        const target = document.getElementById(targetId);
+        if (!target) return;
+
+        // highlight active
+        tocItems.forEach(i => i.classList.toggle('active', i === item));
+
+        // scroll page to target; offset slightly to account for header height
+        const headerHeight = document.querySelector('.tv-pp-header-full').offsetHeight || 110;
+        const rect = target.getBoundingClientRect();
+        const to = window.scrollY + rect.top - (headerHeight + 18);
+        window.scrollTo({ top: to, behavior: 'smooth' });
+
+        // set focus for accessibility
+        setTimeout(() => target.focus({ preventScroll: true }), 600);
+      });
+
+      // Allow keyboard activation on toc items
+      tocItems.forEach(item => {
+        item.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            item.click();
+          }
+        });
+      });
+
+      // Print
+      if (printBtn) {
+        printBtn.addEventListener('click', function () {
+          window.print();
+        });
+      }
+
+      // Back link - uses href attribute (index.html)
+      if (backBtn) {
+        backBtn.addEventListener('click', function (e) {
+          // if you prefer real link navigation remove preventDefault
+          // this allows SPA frameworks to intercept as well
+          // but we want a full navigation:
+          // no preventDefault here => default anchor navigation will work
+        });
+      }
+
+      // Back-to-top visibility
+      function handleScroll() {
+        const y = window.scrollY || document.documentElement.scrollTop;
+        if (y > 360) {
+          topBubble.classList.add('visible');
+        } else {
+          topBubble.classList.remove('visible');
+        }
+        // Highlight TOC based on visible section (optional helpful UX)
+        const headerHeight = document.querySelector('.tv-pp-header-full').offsetHeight || 110;
+        const mid = window.scrollY + headerHeight + 20;
+        const sections = document.querySelectorAll('.tv-pp-content .tv-pp-section');
+        let activeId = null;
+        sections.forEach(sec => {
+          const top = sec.offsetTop;
+          const bottom = top + sec.offsetHeight;
+          if (mid >= top && mid < bottom) activeId = sec.id;
+        });
+        if (activeId) {
+          tocItems.forEach(i => {
+            i.classList.toggle('active', i.getAttribute('data-target') === activeId);
+          });
+        }
+      }
+
+      window.addEventListener('scroll', handleScroll);
+      handleScroll();
+
+      // Back-to-top click
+      topBubble.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // Accessibility: focus ring handling (optional)
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Tab') document.body.classList.add('user-is-tabbing');
+      });
+    })();
+  </script>
+</div><!--Start of Tawk.to Script-->
+<script type="text/javascript">
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+(function(){
+var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+s1.async=true;
+s1.src='https://embed.tawk.to/6985dbd6d634cb1c37ee296c/1jgpe5flt';
+s1.charset='UTF-8';
+s1.setAttribute('crossorigin','*');
+s0.parentNode.insertBefore(s1,s0);
+})();
+</script>
+<!--End of Tawk.to Script-->
+ <div id="google_translate_element" style="display:none;"></div>
+
+<script>
+function googleTranslateElementInit() {
+  new google.translate.TranslateElement(
+    { pageLanguage: 'en', autoDisplay: false },
+    'google_translate_element'
+  );
+}
+</script>
+
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+</body>

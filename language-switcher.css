@@ -1,0 +1,82 @@
+/* ===== LANGUAGE SWITCHER CONTAINER ===== */
+#langBox{
+  position: fixed;
+  top: 30px;
+  left: 50%;
+  transform: translateX(-50%); /* ✅ centered safely */
+  z-index: 9999;
+
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(10px);
+  color: #fff;
+
+  padding: 6px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+}
+
+/* Prevent Google Translate from touching it */
+#langBox,
+#langBox * {
+  translate: no !important;
+}
+
+/* ===== SELECT ELEMENT ===== */
+#langSelect{
+  width: 180px;
+  background: transparent !important;
+  border: 1px solid rgba(249,115,22,0.6);
+  border-radius: 6px;
+  padding: 4px 6px;
+
+  font-weight: 600;
+  cursor: pointer;
+  color: #fff !important;
+}
+
+/* ===== SELECT2 STYLING ===== */
+.select2-container--default .select2-selection--single {
+  background: transparent !important;
+  border: 1px solid rgba(249,115,22,0.6) !important;
+  border-radius: 6px !important;
+  height: 34px;
+}
+
+.select2-selection__rendered {
+  color: #fff !important;
+  line-height: 32px;
+}
+
+.select2-selection__arrow b {
+  border-color: #fff transparent transparent transparent !important;
+}
+
+/* ===== DROPDOWN ===== */
+.select2-dropdown {
+  background: rgba(15,15,15,0.95) !important;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.15);
+  color: #fff;
+}
+
+.select2-results__option {
+  color: #fff !important;
+}
+
+.select2-results__option--highlighted {
+  background: rgba(249,115,22,0.85) !important;
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 640px) {
+  #langBox {
+    top: 20px;
+    padding: 6px 10px;
+  }
+
+  #langSelect {
+    width: 160px;
+  }
+}
